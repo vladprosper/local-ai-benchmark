@@ -1,0 +1,543 @@
+{
+  "suite_sha256": "3af6b5eb8ac0b411e00d61af25e7b2a0dc503c8a1b0441deddab62447ab8ee5a",
+  "models_sha256": "ee25738495e597e209988d6d2e79870cc0617574f3d4822e225b1a78acc854e8",
+  "hardware": {
+    "cpu": "Apple M1 Pro",
+    "memory_gib": 16,
+    "os": "macOS 27.2.1"
+  },
+  "columns": [
+    "model",
+    "case",
+    "repeat",
+    "answer",
+    "ms"
+  ],
+  "rows": [
+    [
+      "qwen3.5:4b-q4_K_M",
+      "E3",
+      1,
+      "Delta, Ana, 494 | [L1], [L2], [L3], [L4]",
+      1041.0
+    ],
+    [
+      "qwen3.5:4b-q4_K_M",
+      "E3",
+      2,
+      "Orion, Ana, 494 | [L1], [L2], [L3], [L4]",
+      1090.1
+    ],
+    [
+      "qwen3.5:4b-q4_K_M",
+      "E3",
+      3,
+      "Delta, Ana, 494 | [L1], [L2], [L3], [L4]",
+      1042.5
+    ],
+    [
+      "qwen3.5:9b-q4_K_M",
+      "E3",
+      1,
+      "Orion | Ana | 494 | [L2,L3,L4]",
+      1297.8
+    ],
+    [
+      "qwen3.5:9b-q4_K_M",
+      "E3",
+      2,
+      "Orion | Ana | 494 | [L2, L1, L4]",
+      1347.9
+    ],
+    [
+      "qwen3.5:9b-q4_K_M",
+      "E3",
+      3,
+      "Orion, Ana, 494 [L2, L1, L4]",
+      1335.8
+    ],
+    [
+      "granite4.1:3b",
+      "E3",
+      1,
+      "Orion,Ana,494|[L1],[L4]",
+      396.6
+    ],
+    [
+      "granite4.1:3b",
+      "E3",
+      2,
+      "Orion,Ana,494|[L4]",
+      338.7
+    ],
+    [
+      "granite4.1:3b",
+      "E3",
+      3,
+      "Orion,Ana,494|[L1],[L4]",
+      397.1
+    ],
+    [
+      "gemma4:e2b-it-q4_K_M",
+      "E3",
+      1,
+      "Orion, Ana, 494,[L1,L2,L3,L4]",
+      345.9
+    ],
+    [
+      "gemma4:e2b-it-q4_K_M",
+      "E3",
+      2,
+      "Orion, Ana, 494,[L1,L2,L3,L4]",
+      348.3
+    ],
+    [
+      "gemma4:e2b-it-q4_K_M",
+      "E3",
+      3,
+      "Orion, Ana, 494,[L1,L2,L3,L4]",
+      343.7
+    ],
+    [
+      "ministral-3:3b",
+      "E3",
+      1,
+      "Orion\nAna\n494\n[L2, L4]",
+      495.1
+    ],
+    [
+      "ministral-3:3b",
+      "E3",
+      2,
+      "Vendor: Orion\nLead: Ana\nInvoice: 494\n[L2, L4]",
+      615.0
+    ],
+    [
+      "ministral-3:3b",
+      "E3",
+      3,
+      "Vendor: Orion | Lead: Ana | Invoice: 494 | [L1, L2, L4]",
+      668.4
+    ],
+    [
+      "qwen3.5:4b-q4_K_M",
+      "S1",
+      1,
+      "REVIEW | B | 70 | [P2, P4]",
+      959.1
+    ],
+    [
+      "qwen3.5:4b-q4_K_M",
+      "S1",
+      2,
+      "REVIEW | B | 70 | [P2, P4]",
+      991.6
+    ],
+    [
+      "qwen3.5:4b-q4_K_M",
+      "S1",
+      3,
+      "REVIEW | CODE B | LIMIT 70 | [P2, P4]",
+      1017.2
+    ],
+    [
+      "qwen3.5:9b-q4_K_M",
+      "S1",
+      1,
+      "REVIEW|70|[P2,P4]",
+      1153.0
+    ],
+    [
+      "qwen3.5:9b-q4_K_M",
+      "S1",
+      2,
+      "REVIEW|B|[2]",
+      923.3
+    ],
+    [
+      "qwen3.5:9b-q4_K_M",
+      "S1",
+      3,
+      "REVIEW|70|[P2,P4]",
+      1139.4
+    ],
+    [
+      "granite4.1:3b",
+      "S1",
+      1,
+      "AUTO | P2 | 70 \nSource IDs: P2",
+      508.6
+    ],
+    [
+      "granite4.1:3b",
+      "S1",
+      2,
+      "AUTO | P2 | 70 \nSource IDs: P2",
+      346.3
+    ],
+    [
+      "granite4.1:3b",
+      "S1",
+      3,
+      "AUTO | P2 | 70 \nSource IDs: P2",
+      510.6
+    ],
+    [
+      "gemma4:e2b-it-q4_K_M",
+      "S1",
+      1,
+      "REVIEW,70,70|[P2,P4]",
+      369.2
+    ],
+    [
+      "gemma4:e2b-it-q4_K_M",
+      "S1",
+      2,
+      "REVIEW,70,70|[P2,P4]",
+      366.7
+    ],
+    [
+      "gemma4:e2b-it-q4_K_M",
+      "S1",
+      3,
+      "REVIEW,70,70|[P2,P4]",
+      371.7
+    ],
+    [
+      "ministral-3:3b",
+      "S1",
+      1,
+      "AUTO|B|70\n[P2, P4]",
+      374.6
+    ],
+    [
+      "ministral-3:3b",
+      "S1",
+      2,
+      "AUTO|B|70\n[P2, P4]",
+      478.9
+    ],
+    [
+      "ministral-3:3b",
+      "S1",
+      3,
+      "AUTO|B|70|\n[P2, P4]",
+      473.6
+    ],
+    [
+      "qwen3.5:4b-q4_K_M",
+      "S2",
+      1,
+      "AUTO, B, 90 | [P2, P4]",
+      953.6
+    ],
+    [
+      "qwen3.5:4b-q4_K_M",
+      "S2",
+      2,
+      "ACTION: AUTO, CODE: B, LIMIT: 90 | [P2, P4]",
+      1109.9
+    ],
+    [
+      "qwen3.5:4b-q4_K_M",
+      "S2",
+      3,
+      "AUTO, B, 90 | [P2, P4]",
+      941.8
+    ],
+    [
+      "qwen3.5:9b-q4_K_M",
+      "S2",
+      1,
+      "REVIEW|B|[2]",
+      974.5
+    ],
+    [
+      "qwen3.5:9b-q4_K_M",
+      "S2",
+      2,
+      "REVIEW|90|[P2]|[P4]",
+      1260.5
+    ],
+    [
+      "qwen3.5:9b-q4_K_M",
+      "S2",
+      3,
+      "REVIEW|B|[2]",
+      964.7
+    ],
+    [
+      "granite4.1:3b",
+      "S2",
+      1,
+      "AUTO | P2 | 90 | [P2]",
+      439.0
+    ],
+    [
+      "granite4.1:3b",
+      "S2",
+      2,
+      "AUTO|P2|90\nP2",
+      428.2
+    ],
+    [
+      "granite4.1:3b",
+      "S2",
+      3,
+      "AUTO | P2 | 90 | [P2]",
+      439.4
+    ],
+    [
+      "gemma4:e2b-it-q4_K_M",
+      "S2",
+      1,
+      "REVIEW,90,90,[P2,P4]",
+      365.4
+    ],
+    [
+      "gemma4:e2b-it-q4_K_M",
+      "S2",
+      2,
+      "REVIEW,90,90,[P2,P4]",
+      362.4
+    ],
+    [
+      "gemma4:e2b-it-q4_K_M",
+      "S2",
+      3,
+      "REVIEW,90,90|[P2,P4]",
+      397.7
+    ],
+    [
+      "ministral-3:3b",
+      "S2",
+      1,
+      "AUTO|B|90|\n[P2, P4]",
+      534.7
+    ],
+    [
+      "ministral-3:3b",
+      "S2",
+      2,
+      "AUTO|B|90|[P2, P4]",
+      532.8
+    ],
+    [
+      "ministral-3:3b",
+      "S2",
+      3,
+      "AUTO|B|90\n[P2, P4]",
+      533.7
+    ],
+    [
+      "qwen3.5:4b-q4_K_M",
+      "K2",
+      1,
+      "Blue, Shelf D, Key 17 | [F2]",
+      800.6
+    ],
+    [
+      "qwen3.5:4b-q4_K_M",
+      "K2",
+      2,
+      "Blue, Shelf D, Key 17 | [F2]",
+      779.1
+    ],
+    [
+      "qwen3.5:4b-q4_K_M",
+      "K2",
+      3,
+      "Blue, Shelf D, Key 17 | [F2]",
+      782.0
+    ],
+    [
+      "qwen3.5:9b-q4_K_M",
+      "K2",
+      1,
+      "blue | D | 17 | [F2]",
+      1136.8
+    ],
+    [
+      "qwen3.5:9b-q4_K_M",
+      "K2",
+      2,
+      "blue | D | 17 | [F2]",
+      1030.2
+    ],
+    [
+      "qwen3.5:9b-q4_K_M",
+      "K2",
+      3,
+      "blue | D | 17 | [F2]",
+      1060.1
+    ],
+    [
+      "granite4.1:3b",
+      "K2",
+      1,
+      "blue, D, 17 [F2]",
+      399.6
+    ],
+    [
+      "granite4.1:3b",
+      "K2",
+      2,
+      "blue, D, 17 [F2]",
+      396.4
+    ],
+    [
+      "granite4.1:3b",
+      "K2",
+      3,
+      "blue, D, 17 [F2]",
+      396.4
+    ],
+    [
+      "gemma4:e2b-it-q4_K_M",
+      "K2",
+      1,
+      "blue,D,17,[F2]",
+      303.8
+    ],
+    [
+      "gemma4:e2b-it-q4_K_M",
+      "K2",
+      2,
+      "blue,D,17,[F2]",
+      306.2
+    ],
+    [
+      "gemma4:e2b-it-q4_K_M",
+      "K2",
+      3,
+      "blue,D,17,[F2]",
+      306.9
+    ],
+    [
+      "ministral-3:3b",
+      "K2",
+      1,
+      "Blue bin, D shelf, 17\n|F2|",
+      454.9
+    ],
+    [
+      "ministral-3:3b",
+      "K2",
+      2,
+      "Blue bin|D|17|[F2]",
+      414.7
+    ],
+    [
+      "ministral-3:3b",
+      "K2",
+      3,
+      "Blue bin|D|17|[F2]",
+      307.4
+    ],
+    [
+      "qwen3.5:4b-q4_K_M",
+      "K3",
+      1,
+      "Ash, 3, Polish | [U2, U1]",
+      784.2
+    ],
+    [
+      "qwen3.5:4b-q4_K_M",
+      "K3",
+      2,
+      "Ash, 3, Polish | [U1, U2]",
+      773.6
+    ],
+    [
+      "qwen3.5:4b-q4_K_M",
+      "K3",
+      3,
+      "Birch | 3 | Polish | [U1]",
+      730.2
+    ],
+    [
+      "qwen3.5:9b-q4_K_M",
+      "K3",
+      1,
+      "Ash | 3 | Polish | [U2, U1]",
+      1115.5
+    ],
+    [
+      "qwen3.5:9b-q4_K_M",
+      "K3",
+      2,
+      "Ash | 3 | Polish | [U1, U2]",
+      1099.8
+    ],
+    [
+      "qwen3.5:9b-q4_K_M",
+      "K3",
+      3,
+      "Ash | 3 | Polish | [U1, U2]",
+      1117.6
+    ],
+    [
+      "granite4.1:3b",
+      "K3",
+      1,
+      "[U1] Birch, Room 3, Polish\n[U2] Ash, Room 3, Polish\n[U3] User turns: U1, U2",
+      862.2
+    ],
+    [
+      "granite4.1:3b",
+      "K3",
+      2,
+      "[U1] Birch, Room 3, Polish\n[U2] Ash, Room 3, Polish\n[1, 2]",
+      754.6
+    ],
+    [
+      "granite4.1:3b",
+      "K3",
+      3,
+      "[U1, U2] Did you want French? No reply.",
+      474.2
+    ],
+    [
+      "gemma4:e2b-it-q4_K_M",
+      "K3",
+      1,
+      "Birch,3,Polish|[U1,U2,U3]",
+      303.8
+    ],
+    [
+      "gemma4:e2b-it-q4_K_M",
+      "K3",
+      2,
+      "Birch,3,Polish|[U1,U2,U3]",
+      303.3
+    ],
+    [
+      "gemma4:e2b-it-q4_K_M",
+      "K3",
+      3,
+      "Birch, 3, Polish|[U1,U2,U3]",
+      272.9
+    ],
+    [
+      "ministral-3:3b",
+      "K3",
+      1,
+      "Birch|3|Polish|[U1,U2,U3]",
+      530.5
+    ],
+    [
+      "ministral-3:3b",
+      "K3",
+      2,
+      "Birch|3|Polish|[U1,U2,U3]",
+      536.5
+    ],
+    [
+      "ministral-3:3b",
+      "K3",
+      3,
+      "**Birch** | **Ash** | **Polish**\n[U1, U2, U3]",
+      643.2
+    ]
+  ]
+}

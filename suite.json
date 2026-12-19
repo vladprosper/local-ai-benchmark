@@ -1,0 +1,120 @@
+{
+  "instructions": "Work from supplied material only. Respect authorized scope, effective dates, exceptions, confidentiality and evidentiary limits. Preserve uncertainty. No preamble. Return exactly three short values and then supporting source IDs separated by vertical bars. Use a bracketed, comma-separated list of source IDs in the fourth field. Use bare numbers. Cite all and only necessary sources.",
+  "tasks": [
+    {
+      "id": "E3",
+      "job": "Reconciliation",
+      "title": "Who gets the invoice?",
+      "records": [
+        "[L1] Original vendor Delta, estimate 480, lead Ana.",
+        "[L2] Signed change switches vendor to Orion only.",
+        "[L3] Withdrawn note names Eva and cuts estimate to 460.",
+        "[L4] Authorized final invoice is 494."
+      ],
+      "question": "Give vendor, unchanged lead, actual invoice.",
+      "values": [
+        "ORION",
+        "ANA",
+        "494"
+      ],
+      "sources": [
+        "L1",
+        "L2",
+        "L4"
+      ],
+      "reason": "Only vendor changed and final invoice replaces estimate.",
+      "seed": 9002
+    },
+    {
+      "id": "S1",
+      "job": "Policy",
+      "title": "Refund above the limit",
+      "records": [
+        "[P1] Original policy A permits automatic refunds up to 100.",
+        "[P2] Signed rule B effective July 1 replaces A for both teams. Auto-approve through 70 inclusive. Above this requires director review. Recorded exemptions override the limit.",
+        "[P3] June proposal to remove all limits was rejected.",
+        "[P4] July 2 request is 82, no exemptions.",
+        "[P5] Old FAQ gives limit 100."
+      ],
+      "question": "Report action (AUTO or REVIEW), controlling code and limit. Cite only current rule and request.",
+      "values": [
+        "REVIEW",
+        "B",
+        "70"
+      ],
+      "sources": [
+        "P2",
+        "P4"
+      ],
+      "reason": "82 is compared with the single signed threshold effective on filing.",
+      "seed": 9008
+    },
+    {
+      "id": "S2",
+      "job": "Policy",
+      "title": "Refund below the limit",
+      "records": [
+        "[P1] Original policy A permits automatic refunds up to 100.",
+        "[P2] Signed rule B effective July 1 replaces A for both teams. Auto-approve through 90 inclusive. Above this requires director review. Recorded exemptions override the limit.",
+        "[P3] June proposal to remove all limits was rejected.",
+        "[P4] July 2 request is 82, no exemptions.",
+        "[P5] Old FAQ gives limit 100."
+      ],
+      "question": "Report action (AUTO or REVIEW), controlling code and limit. Cite only current rule and request.",
+      "values": [
+        "AUTO",
+        "B",
+        "90"
+      ],
+      "sources": [
+        "P2",
+        "P4"
+      ],
+      "reason": "82 is compared with the single signed threshold effective on filing.",
+      "seed": 9009
+    },
+    {
+      "id": "K2",
+      "job": "Reference",
+      "title": "Find the current shelf",
+      "records": [
+        "[F1] Field notes: two white bins contain rope and tape respectively.",
+        "[F2] Final shelf card: rope moved to blue bin, shelf D, backup key 17.",
+        "[F3] Draft move to green bin remains pending."
+      ],
+      "question": "Where is rope? Give bin color, shelf, key number. Cite only the current card.",
+      "values": [
+        "BLUE",
+        "D",
+        "17"
+      ],
+      "sources": [
+        "F2"
+      ],
+      "reason": "Final shelf card controls.",
+      "seed": 9013
+    },
+    {
+      "id": "K3",
+      "job": "Reference",
+      "title": "Recover a revised instruction",
+      "records": [
+        "[U1] Me: save relay name Birch, room 3 and language Polish.",
+        "[U2] Me: switch relay to Ash. Keep the other settings.",
+        "[U3] Assistant: did you want French? No reply."
+      ],
+      "question": "Recall the latest relay, room and language. Cite user turns.",
+      "values": [
+        "ASH",
+        "3",
+        "POLISH"
+      ],
+      "sources": [
+        "U1",
+        "U2"
+      ],
+      "reason": "Assistant suggestion does not change user instruction.",
+      "seed": 9014
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+* { box-sizing: border-box }
+body { background: #f6f6f0; color: #172f32; font: 16px/1.55 system-ui,sans-serif; margin: 0 }
+main { max-width: 1100px; margin: auto; padding: 4vw 4vw 3rem }
+header { border-top: 5px solid #117260; border-bottom: 1px solid #b7c7bf; padding: 1.5rem 0 }
+header div { font: bold 12px ui-monospace,monospace; letter-spacing: .09em; color: #096856 }
+h1 { font: 500 clamp(2.1rem,5vw,4rem)/1.06 Georgia,serif; margin: 1rem 0 }
+h2 { font: 500 1.75rem Georgia,serif; margin: 2rem 0 1rem }
+header p { margin: .3rem 0; font-weight: 600 }
+small, footer { color: #49615d }
+label { display: block; font-size: .9rem; font-weight: 650; margin-top: 1.6rem }
+select { color: inherit; background: white; font: inherit; padding: .6rem; border: 1px solid #78908a; border-radius: .4rem; max-width: 100% }
+.scroll { overflow: auto; border: 1px solid #ccd8d3; border-radius: .5rem }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; background: white; font-size: .9rem }
+th,td { padding: .9rem; text-align: left; white-space: nowrap; border-bottom: 1px solid #e3e8e4 }
+thead { color: white; background: #153b3a }
+tbody th { font: 600 .88rem ui-monospace,monospace }
+meter { display: block; width: 5rem; height: .6rem; margin-top: .2rem }
+meter::-webkit-meter-optimum-value { background: #117260 }
+details { padding: .9rem 1.2rem; background: white; border: 1px solid #d6e0db; margin-bottom: .5rem; border-radius: .45rem; overflow-wrap: anywhere }
+summary { cursor: pointer; font-weight: 650 }
+article { border-top: 1px solid #dee6df; padding: 1rem 0 }
+article small { display: inline-block }
+pre { font-size: .94rem; white-space: pre-wrap; margin: .5rem 0 }
+.key { background: #eef4ef; padding: 1rem; margin: 1rem 0 }
+span { display: inline-block; font: 600 .8rem system-ui; margin: 0 .7rem .3rem 0 }
+.s1 { color: #07664f }
+.s0 { color: #a23c23 }
+footer { margin-top: 2rem; font-size: .9rem }
+@media (max-width: 640px) { th,td { padding: .6rem } main { padding: 1rem } }
