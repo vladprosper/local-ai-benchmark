@@ -54,5 +54,70 @@ def build():
     return "\n".join(parts) + "\n"
 
 
+def speed_plot():
+    """Place markers using the unrounded medians. Labels are set for this fixed demo."""
+    _, rows = demo()
+    svg = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 740" width="1200" height="740" role="img" aria-labelledby="title desc">',
+           '<title id="title">Response time and full passes for five local models</title>',
+           '<desc id="desc">Each dot represents fifteen trials. Left is faster. Higher means more full passes. The data table is in RESULTS.md.</desc>']
+    add = svg.append
+    dark, teal, muted = "#12383b", "#007463", "#476464"
+
+    def label(x, y, value, size=22, color=dark, bold=400, anchor="start"):
+        add(f'<text x="{x}" y="{y}" font-family="Arial, Helvetica, sans-serif" font-size="{size}" '
+            f'font-weight="{bold}" fill="{color}" text-anchor="{anchor}">{escape(str(value))}</text>')
+
+    def point(x, y, r, fill):
+        add(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{fill}"/>')
+
+    def line(x1, y1, x2, y2, color="#cddbd5", width=1.5):
+        add(f'<path d="M{x1} {y1} L{x2} {y2}" fill="none" stroke="{color}" stroke-width="{width}"/>')
+
+    add('<rect width="1200" height="740" fill="#f7f8f3"/>')
+    line(48, 38, 84, 38, teal, 6)
+    label(98, 45, "LOCAL AI BENCHMARK     /     5 MODELS", 19, teal, 700)
+    label(1152, 45, "APPLE M1 PRO     ·     16 GiB", 19, muted, 700, "end")
+    label(45, 105, "How often did a fast answer pass?", 50, dark, 700)
+    label(48, 148, "Each model answered five synthetic questions three times. A pass required the right", 23, muted)
+    label(48, 179, "values, the exact source IDs and the requested format.", 23, muted)
+    label(48, 231, "Full passes out of 15", 22, dark, 700)
+    label(1152, 231, "Faster to the left", 21, muted, 400, "end")
+    for i in range(9):
+        y = 582 - 40 * i
+        if i % 2 == 0:
+            line(94, y, 1138, y, "#cbdad5" if i else "#759692")
+            label(73, y + 7, i, 22, muted, anchor="end")
+    for i in range(7):
+        x = 94 + 174 * i
+        line(x, 262, x, 582, "#dbe4de")
+        label(x, 620, f"{i / 5:.1f}", 21, muted, anchor="middle")
+    label(616, 661, "Median response time (seconds)", 22, bold=700, anchor="middle")
+    line(48, 688, 1152, 688)
+    label(48, 721, "Fieldbook 4.3 subset     /     75 recorded responses     /     Starter kit scoring", 19, muted)
+    # Label origins and the ends of the leader lines, in SVG units.
+    positions = {
+        "Qwen3.5 9B": (832, 297, 1050, 302),
+        "Qwen3.5 4B": (939, 446, 946, 484),
+        "Gemma 4 E2B": (127, 508, 312, 532),
+        "Granite 4.1 3B": (660, 540, 635, 558),
+        "Ministral 3 3B": (355, 406, 523, 449),
+    }
+    for tag, name in NAMES.items():
+        s = summarize([r for r in rows if r["model"] == tag])
+        seconds, passes = s["median_ms"] / 1000, s["accepted"]
+        x, y = round(94 + 870 * seconds, 2), 582 - 40 * passes
+        lx, ly, ex, ey = positions[name]
+        color = teal if passes else "#ae5026"
+        line(x, y, ex, ey, color, 2)
+        point(x, y, 19, "#cceae0" if passes else "#f7dfcc")
+        point(x, y, 11, color)
+        add(f'<rect x="{lx - 6}" y="{ly - 25}" width="210" height="62" fill="#f7f8f3"/>')
+        label(lx, ly, name, 26, bold=700)
+        label(lx, ly + 30, f'{passes}/{s["n"]}   ·   {seconds:.2f} s', 22, color, 700)
+    add("</svg>")
+    return "\n".join(svg) + "\n"
+
+
 if __name__ == "__main__":
     (ROOT / "examples" / "benchmark.svg").write_text(build(), encoding="utf-8")
+    (ROOT / "examples" / "model-plot.svg").write_text(speed_plot(), encoding="utf-8")

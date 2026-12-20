@@ -7,7 +7,7 @@ import unittest
 from unittest.mock import patch
 
 import bench
-from figure import build
+from figure import build, speed_plot
 from scoring import score, validate, summarize
 
 
@@ -49,6 +49,9 @@ class ScoringTests(unittest.TestCase):
 class EvidenceTests(unittest.TestCase):
     def test_figure_matches(self):
         self.assertEqual(build(), (bench.ROOT / "examples/benchmark.svg").read_text(encoding="utf-8"))
+
+    def test_plot_matches(self):
+        self.assertEqual(speed_plot(), (bench.ROOT / "examples/model-plot.svg").read_text(encoding="utf-8"))
 
     def test_offline(self):
         with patch("bench.Local.api", side_effect=AssertionError):

@@ -4,7 +4,7 @@
 
 ![Five local models on an Apple M1 Pro. Qwen3.5 9B passed seven of fifteen trials overall. Qwen3.5 4B and Ministral 3 3B each passed two refund trials.](examples/benchmark.svg)
 
-[Read the tables and worked example](examples/RESULTS.md) · [Inspect the five tasks](suite.json) · [See the model builds](models.json)
+[Compare speed and full passes](examples/RESULTS.md) · [Inspect the five tasks](suite.json) · [See the model builds](models.json)
 
 This starter kit lets you compare models on the work you care about. Start with 75 measured responses to synthetic business questions, then substitute your own questions. The report separates **correct values, source IDs, output format and elapsed time**. Open any task to inspect the records, expected answer and each model’s actual response.
 
@@ -28,6 +28,12 @@ Orion | Ana | 494 | [L2, L1, L4]
 ```
 
 Both give the right vendor, project lead and invoice amount. Only the second cites the original record naming Ana. The first cites a withdrawn note naming Eva. Would your invoice workflow catch that difference?
+
+## How it works on a Mac
+
+![A Python runner sends each task to one local Ollama model at a time. New responses and saved examples use the same scorer and report. The answer key goes only to the scorer.](examples/mac-architecture.svg)
+
+The Mac in the diagram is the machine I used for the recorded examples. You can replay them on a different computer. The demo and a new run use the same [scoring rules](METHOD.md#scoring), so you can inspect how an answer earned or lost credit before installing a model.
 
 ## Run the benchmark on your machine
 
@@ -79,6 +85,6 @@ python3 -m unittest discover -s tests
 python3 figure.py
 ```
 
-The tests use saved data and simulated Ollama responses. The figure is generated directly from the offline demo.
+The tests use saved data and simulated Ollama responses. The workload table and speed plot are generated directly from the offline demo.
 
 Vladimir Stojanovski · [The Sovereign AI Enterprise](https://thesovereignai.substack.com/) · Independent project

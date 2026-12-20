@@ -4,6 +4,12 @@ I tested five local models on an Apple M1 Pro with 16 GiB of memory. This worked
 
 [Back to the kit](../README.md) · [Questions and keys](../suite.json) · [Measured outputs](recorded.json)
 
+## How did speed compare with full passes?
+
+![Median response time versus full passes for all five models. Gemma was fastest at 0.35 seconds. Qwen3.5 9B had the most full passes at seven out of fifteen.](model-plot.svg)
+
+Each point pairs a model’s median time across all 15 trials with the number that passed every check. Ministral 3 3B and Qwen3.5 4B each passed two trials. Their median times were 0.53 and 0.95 seconds. The table below shows where those passes came from.
+
 ## Which job do you need done?
 
 Each cell counts responses that passed every check. Median elapsed time covers all 15 responses for that model.

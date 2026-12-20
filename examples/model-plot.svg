@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 740" width="1200" height="740" role="img" aria-labelledby="title desc">
+<title id="title">Response time and full passes for five local models</title>
+<desc id="desc">Each dot represents fifteen trials. Left is faster. Higher means more full passes. The data table is in RESULTS.md.</desc>
+<rect width="1200" height="740" fill="#f7f8f3"/>
+<path d="M48 38 L84 38" fill="none" stroke="#007463" stroke-width="6"/>
+<text x="98" y="45" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#007463" text-anchor="start">LOCAL AI BENCHMARK     /     5 MODELS</text>
+<text x="1152" y="45" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#476464" text-anchor="end">APPLE M1 PRO     ·     16 GiB</text>
+<text x="45" y="105" font-family="Arial, Helvetica, sans-serif" font-size="50" font-weight="700" fill="#12383b" text-anchor="start">How often did a fast answer pass?</text>
+<text x="48" y="148" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#476464" text-anchor="start">Each model answered five synthetic questions three times. A pass required the right</text>
+<text x="48" y="179" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#476464" text-anchor="start">values, the exact source IDs and the requested format.</text>
+<text x="48" y="231" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#12383b" text-anchor="start">Full passes out of 15</text>
+<text x="1152" y="231" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#476464" text-anchor="end">Faster to the left</text>
+<path d="M94 582 L1138 582" fill="none" stroke="#759692" stroke-width="1.5"/>
+<text x="73" y="589" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#476464" text-anchor="end">0</text>
+<path d="M94 502 L1138 502" fill="none" stroke="#cbdad5" stroke-width="1.5"/>
+<text x="73" y="509" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#476464" text-anchor="end">2</text>
+<path d="M94 422 L1138 422" fill="none" stroke="#cbdad5" stroke-width="1.5"/>
+<text x="73" y="429" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#476464" text-anchor="end">4</text>
+<path d="M94 342 L1138 342" fill="none" stroke="#cbdad5" stroke-width="1.5"/>
+<text x="73" y="349" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#476464" text-anchor="end">6</text>
+<path d="M94 262 L1138 262" fill="none" stroke="#cbdad5" stroke-width="1.5"/>
+<text x="73" y="269" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#476464" text-anchor="end">8</text>
+<path d="M94 262 L94 582" fill="none" stroke="#dbe4de" stroke-width="1.5"/>
+<text x="94" y="620" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#476464" text-anchor="middle">0.0</text>
+<path d="M268 262 L268 582" fill="none" stroke="#dbe4de" stroke-width="1.5"/>
+<text x="268" y="620" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#476464" text-anchor="middle">0.2</text>
+<path d="M442 262 L442 582" fill="none" stroke="#dbe4de" stroke-width="1.5"/>
+<text x="442" y="620" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#476464" text-anchor="middle">0.4</text>
+<path d="M616 262 L616 582" fill="none" stroke="#dbe4de" stroke-width="1.5"/>
+<text x="616" y="620" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#476464" text-anchor="middle">0.6</text>
+<path d="M790 262 L790 582" fill="none" stroke="#dbe4de" stroke-width="1.5"/>
+<text x="790" y="620" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#476464" text-anchor="middle">0.8</text>
+<path d="M964 262 L964 582" fill="none" stroke="#dbe4de" stroke-width="1.5"/>
+<text x="964" y="620" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#476464" text-anchor="middle">1.0</text>
+<path d="M1138 262 L1138 582" fill="none" stroke="#dbe4de" stroke-width="1.5"/>
+<text x="1138" y="620" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#476464" text-anchor="middle">1.2</text>
+<text x="616" y="661" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#12383b" text-anchor="middle">Median response time (seconds)</text>
+<path d="M48 688 L1152 688" fill="none" stroke="#cddbd5" stroke-width="1.5"/>
+<text x="48" y="721" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#476464" text-anchor="start">Fieldbook 4.3 subset     /     75 recorded responses     /     Starter kit scoring</text>
+<path d="M923.63 502 L946 484" fill="none" stroke="#007463" stroke-width="2"/>
+<circle cx="923.63" cy="502" r="19" fill="#cceae0"/>
+<circle cx="923.63" cy="502" r="11" fill="#007463"/>
+<rect x="933" y="421" width="210" height="62" fill="#f7f8f3"/>
+<text x="939" y="446" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#12383b" text-anchor="start">Qwen3.5 4B</text>
+<text x="939" y="476" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#007463" text-anchor="start">2/15   ·   0.95 s</text>
+<path d="M1066.31 302 L1050 302" fill="none" stroke="#007463" stroke-width="2"/>
+<circle cx="1066.31" cy="302" r="19" fill="#cceae0"/>
+<circle cx="1066.31" cy="302" r="11" fill="#007463"/>
+<rect x="826" y="272" width="210" height="62" fill="#f7f8f3"/>
+<text x="832" y="297" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#12383b" text-anchor="start">Qwen3.5 9B</text>
+<text x="832" y="327" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#007463" text-anchor="start">7/15   ·   1.12 s</text>
+<path d="M466.53 582 L635 558" fill="none" stroke="#ae5026" stroke-width="2"/>
+<circle cx="466.53" cy="582" r="19" fill="#f7dfcc"/>
+<circle cx="466.53" cy="582" r="11" fill="#ae5026"/>
+<rect x="654" y="515" width="210" height="62" fill="#f7f8f3"/>
+<text x="660" y="540" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#12383b" text-anchor="start">Granite 4.1 3B</text>
+<text x="660" y="570" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#ae5026" text-anchor="start">0/15   ·   0.43 s</text>
+<path d="M394.93 582 L312 532" fill="none" stroke="#ae5026" stroke-width="2"/>
+<circle cx="394.93" cy="582" r="19" fill="#f7dfcc"/>
+<circle cx="394.93" cy="582" r="11" fill="#ae5026"/>
+<rect x="121" y="483" width="210" height="62" fill="#f7f8f3"/>
+<text x="127" y="508" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#12383b" text-anchor="start">Gemma 4 E2B</text>
+<text x="127" y="538" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#ae5026" text-anchor="start">0/15   ·   0.35 s</text>
+<path d="M555.53 502 L523 449" fill="none" stroke="#007463" stroke-width="2"/>
+<circle cx="555.53" cy="502" r="19" fill="#cceae0"/>
+<circle cx="555.53" cy="502" r="11" fill="#007463"/>
+<rect x="349" y="381" width="210" height="62" fill="#f7f8f3"/>
+<text x="355" y="406" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#12383b" text-anchor="start">Ministral 3 3B</text>
+<text x="355" y="436" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#007463" text-anchor="start">2/15   ·   0.53 s</text>
+</svg>
