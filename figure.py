@@ -2,10 +2,7 @@
 from html import escape
 from bench import ROOT, demo
 from scoring import summarize
-
-NAMES = {"qwen3.5:4b-q4_K_M": "Qwen3.5 4B", "qwen3.5:9b-q4_K_M": "Qwen3.5 9B",
-         "granite4.1:3b": "Granite 4.1 3B", "gemma4:e2b-it-q4_K_M": "Gemma 4 E2B",
-         "ministral-3:3b": "Ministral 3 3B"}
+from dashboard import NAMES
 
 
 def build():

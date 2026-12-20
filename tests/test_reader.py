@@ -51,13 +51,14 @@ class ReaderTests(unittest.TestCase):
     def test_source_with_and_without_git(self):
         with TemporaryDirectory() as d:
             folder = Path(d)
-            for name in ("bench.py", "scoring.py", "report.py", "report.css"):
+            (folder / "docs").mkdir()
+            for name in ("bench.py", "scoring.py", "report.py", "report.css", "dashboard.py", *bench.ASSETS):
                 (folder / name).write_text("example")
             with patch.object(bench, "ROOT", folder), patch.object(subprocess, "check_output") as git:
                 snapshot = bench.source_info()
                 git.assert_not_called()
                 self.assertIsNone(snapshot["commit"])
-                self.assertEqual(len(snapshot["sha256"]), 4)
+                self.assertEqual(len(snapshot["sha256"]), 5 + len(bench.ASSETS))
                 (folder / ".git").mkdir()
                 git.return_value = "b" * 40 + "\n"
                 self.assertEqual(bench.source_info()["commit"], "b" * 40)

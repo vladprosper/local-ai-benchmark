@@ -1,9 +1,9 @@
 """Self-contained HTML, including the evidence behind every score."""
-from datetime import datetime
 from html import escape
 from pathlib import Path
 from statistics import median
 from scoring import summarize
+from dashboard import display_date, standalone, workload_label
 
 METRICS = [("values", "Values"), ("sources", "Sources"), ("format", "Format"),
            ("accepted", "Full pass")]
@@ -11,24 +11,6 @@ METRICS = [("values", "Values"), ("sources", "Sources"), ("format", "Format"),
 
 def esc(value):
     return escape(str(value))
-
-
-def display_date(value):
-    # Live manifests retain the original compact UTC instant. Demo dates are day-only.
-    if value.endswith("Z"):
-        instant = datetime.strptime(value, "%Y%m%dT%H%M%S%fZ")
-        return instant.strftime("%Y-%m-%d %H:%M:%S UTC")
-    return value
-
-
-def workload_label(job, subset):
-    # Only relabel the shipped workloads. Custom suite names should survive replay.
-    ids = frozenset(t["id"] for t in subset)
-    if job == "Policy" and ids == {"S1", "S2"}:
-        return "Refunds"
-    if job == "Reconciliation" and ids == {"E3"}:
-        return "Invoice"
-    return job
 
 
 def timing(meta, rows):
@@ -128,7 +110,7 @@ def report(meta, rows, folder):
 <title>Local AI benchmark · {esc(meta["mode"])}</title><style>{style}</style>
 <main><header><div>LOCAL AI BENCHMARK &nbsp; / &nbsp; {esc(display_date(meta["date"]))}</div>
 <h1>Which model fits the job?</h1><p>{esc(meta["mode"])} · {len(rows)} responses</p>
-<small>{system}</small></header>
+<small>{system}</small><p><a href="dashboard.html">Explore the interactive dashboard →</a></p></header>
 <label>Workload &nbsp; <select onchange="for(const el of document.querySelectorAll('section')) el.hidden=el.id!==this.value">{options}</select></label>
 <p><strong>Values and Sources are parser checks.</strong> A correct answer in an unexpected layout
 can score zero. A full pass needs all three values, the exact source set and the requested format
@@ -139,6 +121,7 @@ in one completed reply. Expand a task to see the actual text.</p>
 <footer>{esc(meta["repeats"])} trial(s) per task and condition · Small samples can be misleading.
 Review failed answers before choosing a model.</footer></main></html>"""
     (folder / "index.html").write_text(page, encoding="utf-8")
+    (folder / "dashboard.html").write_text(standalone(meta, rows), encoding="utf-8")
     for name in meta["models"]:
         for arm in meta["arms"]:
             s = summarize([r for r in rows if r["model"] == name and r["arm"] == arm])

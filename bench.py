@@ -21,6 +21,7 @@ from datetime import datetime, timezone
 
 from scoring import validate, score
 from report import report
+from dashboard import ASSETS
 
 ROOT = Path(__file__).resolve().parent
 SUITE = ROOT / "suite.json"
@@ -51,7 +52,7 @@ def receipt(folder):
 
 def source_info():
     """Fingerprint files actually used, even in a ZIP or a modified checkout."""
-    files = ("bench.py", "scoring.py", "report.py", "report.css")
+    files = ("bench.py", "scoring.py", "report.py", "report.css", "dashboard.py", *ASSETS)
     info = {"sha256": {name: fingerprint(ROOT / name) for name in files}, "commit": None}
     if (ROOT / ".git").exists():
         try:

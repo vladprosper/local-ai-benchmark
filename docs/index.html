@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Would you accept this answer? · Local AI Benchmark</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap">
+<nav><div class="brand"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path fill="#94f0cd" d="M0 3h18v5H0zm0 9h28v5H0zm0 9h11v5H0z"/></svg> Local AI Benchmark</div>
+<div class="links"><button id="help">How it works</button><a href="https://github.com/vladprosper/local-ai-benchmark">GitHub ↗</a></div></nav>
+<div class="intro"><div><div class="eyebrow" id="dataset"></div>
+<h1>Would you accept this answer?</h1>
+<p>Change the rules and see which replies pass. The answers stay the same.</p></div>
+<svg class="motif" viewBox="0 0 222 99" aria-hidden="true">
+<defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="2" fill="#62908d"/></pattern></defs>
+<rect width="100%" height="100%" fill="url(#dots)"/>
+<g fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+<path stroke="#63bcb1" d="M10 30h40l40 40h40l20-20h60"/>
+<path stroke="#afe7a2" d="M10 90h20l40-40h40l40-40h60"/>
+<path stroke="#57ddc0" d="M10 70h20l60-60h20l60 60h40"/>
+</g><g fill="#103537" stroke-width="3"><circle cx="90" cy="10" r="5" stroke="#57ddc0"/><circle cx="150" cy="10" r="5" stroke="#afe7a2"/><circle cx="130" cy="70" r="5" stroke="#63bcb1"/><circle cx="170" cy="70" r="5" stroke="#57ddc0"/></g>
+</svg></div>
+</div></header>
+<main class="wrap">
+<noscript>Enable JavaScript to compare rules, or read the original benchmark report.</noscript>
+<div class="layout">
+<aside class="panel">
+<div class="heading"><h2>Your rules</h2><button id="reset" class="text">Reset</button></div>
+<div id="armBox" hidden><label for="arm">Prompt condition</label> <select id="arm"></select></div>
+<div class="group" id="checks">
+<label>Correct values <span class="locked">Always required</span></label>
+<label for="sources">Exact source IDs<input type="checkbox" role="switch" id="sources" checked></label>
+<label for="format">Strict format<input type="checkbox" role="switch" id="format"></label>
+</div>
+<button id="advanced" class="text" aria-expanded="false" aria-controls="limits mix">Time, minimum score &amp; weights +</button>
+<div class="group" id="limits">
+<label for="deadline">Max time per reply</label>
+<select id="deadline"><option value="">No time limit</option><option value="250">0.25 seconds</option><option value="400">0.40 seconds</option><option value="500">0.50 seconds</option><option value="750">0.75 seconds</option><option value="1000">1 second</option><option value="1500">1.5 seconds</option><option value="2000">2 seconds</option><option value="5000">5 seconds</option></select>
+<div class="range"><label for="floor">Minimum score</label><output for="floor" id="target"></output></div>
+<input id="floor" type="range" min="0" max="100" step="5" value="50">
+</div>
+<div class="group weights" id="mix">
+<h3>Workload weights</h3>
+<p>Zero skips a job. Select a name to try it alone.</p>
+<div id="weights"></div>
+</div>
+<button class="secondary" id="strict">Use original rules</button>
+</aside>
+<div class="maincol">
+<section class="panel scoreboard" aria-labelledby="ranking">
+<div class="heading"><h2 id="ranking">Model comparison</h2><span class="pill" id="mode"></span></div>
+<div class="stats" aria-live="polite" aria-atomic="true">
+<div>Original passes<strong id="original"></strong></div><div>Under your rules<strong id="current"></strong></div>
+<div>Models qualifying<strong id="qualified"></strong></div>
+</div>
+<div id="message"></div>
+<div class="key"><span><i></i> Your score</span><span><i></i> Original score</span><span id="goal"></span></div>
+<div class="line tablehead" aria-hidden="true"><span>Model</span><span>Weighted score</span><span>Passes</span><span>Median</span></div>
+<div id="rankingRows"></div>
+<div class="note" id="note"></div>
+</section>
+<section class="panel changes">
+<div><h2 id="delta"></h2><p id="summary"></p></div><button id="inspect" class="primary">Review changes ↓</button>
+</section>
+</div>
+</div>
+<section class="panel evidence" id="evidence" aria-labelledby="evidenceTitle">
+<div class="heading"><h2 tabindex="-1" id="evidenceTitle">Inspect the replies</h2><button class="text" id="clear">Clear filters</button></div>
+<div class="filters">
+<label>Model<select id="model"></select></label>
+<label>Task<select id="task"></select></label>
+<label>Show<select id="status"><option value="">All replies</option><option value="changed">Changed result</option><option value="gain">New passes</option><option value="loss">Lost passes</option><option value="pass">Passes now</option><option value="fail">Fails now</option></select></label>
+</div>
+<div class="heading"><p id="count" aria-live="polite"></p><a class="text" href="#checks">Edit rules ↑</a></div>
+<div id="answers"></div><button id="more" class="secondary">Show more replies</button>
+</section>
+<footer><div id="origin"></div><div>Vladimir Stojanovski · <a href="https://github.com/vladprosper/local-ai-benchmark/blob/main/METHOD.md">Scoring method ↗</a></div></footer>
+</main>
+<dialog id="guide" aria-labelledby="guideTitle">
+<form method="dialog"><button class="secondary">Close</button></form>
+<h2 id="guideTitle">How it works</h2>
+<h3>What counts as a pass?</h3>
+<p>The original test requires the three correct values, the exact source IDs and the requested format. Start by allowing other formats. Try turning strict format back on, then inspect the replies that change. The switches reuse parser results. They cannot recover a value the parser missed.</p>
+<h3>How are models ranked?</h3>
+<p>Each included reply earns its workload weight if it passes. Divide the sum earned by the sum possible. The marker uses the original checks on the same weighted mix. Models with equal scores share a rank. The median includes failed replies and any loading time.</p>
+<p>Only replies at or below your time limit can pass. A model qualifies if it meets your minimum weighted score and passes at least one reply. The initial 50% is illustrative. Set a threshold appropriate for your job.</p>
+<h3>What stays fixed?</h3>
+<p>Original grades and timings never change. Counts are unweighted and cover jobs with positive weight. Choose original rules for the complete comparison. The controls run in your browser without sending any answers.</p>
+<div id="sourceDetails"></div>
+</dialog>
+<script src="example.js"></script>
+<script src="score.js"></script>
+<script src="app.js"></script>
+</body></html>
