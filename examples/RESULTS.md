@@ -4,15 +4,15 @@ I tested five local models on an Apple M1 Pro with 16 GiB of memory. This worked
 
 [Back to the kit](../README.md) · [Questions and keys](../suite.json) · [Measured outputs](recorded.json)
 
-## How did speed compare with full passes?
-
-![Median response time versus full passes for all five models. Gemma was fastest at 0.35 seconds. Qwen3.5 9B had the most full passes at seven out of fifteen.](model-plot.svg)
-
-Each point pairs a model’s median time across all 15 trials with the number that passed every check. Ministral 3 3B and Qwen3.5 4B each passed two trials. Their median times were 0.53 and 0.95 seconds. The table below shows where those passes came from.
-
 ## Which job do you need done?
 
-Each cell counts responses that passed every check. Median elapsed time covers all 15 responses for that model.
+![Trial results by task. Qwen3.5 9B passed six reference trials and one invoice trial. Qwen3.5 4B passed twice with a refund limit of 70 and Ministral 3 3B passed twice with a limit of 90.](trials.svg)
+
+Ministral 3 3B and Qwen3.5 4B each passed two refund trials. They passed on different questions. The request was always 82. Qwen passed twice when the limit was 70 and the request needed review. Ministral passed twice when the limit was 90 and the request qualified for automatic approval.
+
+Each cell below counts responses that passed every check. Median elapsed time covers all 15 responses for that model.
+
+[Download the workload table (SVG)](benchmark.svg) · [View the speed plot (SVG)](model-plot.svg)
 
 | Model | Reference | Refunds | Invoice | All tasks | Median |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -37,6 +37,20 @@ Each column is a separate count out of 15. A response may pass several checks. T
 | Ministral 3 3B | 3 | 9 | 5 | 2 |
 
 Gemma 4 E2B had the shortest median time. It produced six responses with the expected three values, yet none followed the full output format. If a person reads the answer, that formatting rule may be too strict. If a program needs to import it, the rule may be essential.
+
+## What Granite got right
+
+On the [shelf lookup, K2](../suite.json), an old note put the rope in a white bin. A proposed move to a green bin was still pending. The final shelf card, F2, gave the current location. IBM’s Granite 4.1 3B returned the same answer in all three trials.
+
+```text
+blue, D, 17 [F2]
+```
+
+The bin color, shelf, key number and source were all correct. The three responses took 399.6, 396.4 and 396.4 milliseconds. A person could use that answer immediately. The automated workflow required `blue | D | 17 | [F2]`, so the format check failed each time.
+
+Granite also returned the right vendor, lead and amount on all three invoice trials. It omitted the signed vendor change from its citations every time. That leaves a reviewer without the evidence for paying Orion.
+
+**Earlier comparison.** In my December 2026 Fieldbook 2.0 benchmark, Granite 4.1 3B led the five models with **66.7/100** and paired **five of six facts** with the correct citations. That suite allocated 80 points to automated checks and 20 to two writing samples scored by one reviewer. The tasks and weights differed from this kit. The 75 responses here come from Fieldbook 4.3 and cannot reproduce the 2.0 score.
 
 ## A worked invoice decision
 

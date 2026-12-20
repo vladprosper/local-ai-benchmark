@@ -1,4 +1,4 @@
-"""Rebuild the README comparison from the same 75 scored responses as the demo."""
+"""Rebuild the README, results and profile charts from the 75 recorded responses."""
 from html import escape
 from bench import ROOT, demo
 from scoring import summarize
@@ -77,11 +77,11 @@ def speed_plot():
     line(48, 38, 84, 38, teal, 6)
     label(98, 45, "LOCAL AI BENCHMARK     /     5 MODELS", 19, teal, 700)
     label(1152, 45, "APPLE M1 PRO     ·     16 GiB", 19, muted, 700, "end")
-    label(45, 105, "How often did a fast answer pass?", 50, dark, 700)
-    label(48, 148, "Each model answered five synthetic questions three times. A pass required the right", 23, muted)
-    label(48, 179, "values, the exact source IDs and the requested format.", 23, muted)
+    label(45, 105, "The slowest model had the most full passes", 46, dark, 700)
+    label(48, 148, "Each dot shows one model’s median response time and full passes across 15 trials.", 23, muted)
+    label(48, 179, "Passing required correct values, the exact source IDs and the requested format.", 23, muted)
     label(48, 231, "Full passes out of 15", 22, dark, 700)
-    label(1152, 231, "Faster to the left", 21, muted, 400, "end")
+    label(1152, 231, "Faster models appear on the left", 21, muted, 400, "end")
     for i in range(9):
         y = 582 - 40 * i
         if i % 2 == 0:
@@ -107,17 +107,82 @@ def speed_plot():
         seconds, passes = s["median_ms"] / 1000, s["accepted"]
         x, y = round(94 + 870 * seconds, 2), 582 - 40 * passes
         lx, ly, ex, ey = positions[name]
-        color = teal if passes else "#ae5026"
-        line(x, y, ex, ey, color, 2)
-        point(x, y, 19, "#cceae0" if passes else "#f7dfcc")
-        point(x, y, 11, color)
+        line(x, y, ex, ey, teal, 2)
+        point(x, y, 19, "#cceae0")
+        point(x, y, 11, teal)
         add(f'<rect x="{lx - 6}" y="{ly - 25}" width="210" height="62" fill="#f7f8f3"/>')
         label(lx, ly, name, 26, bold=700)
-        label(lx, ly + 30, f'{passes}/{s["n"]}   ·   {seconds:.2f} s', 22, color, 700)
+        label(lx, ly + 30, f'{passes}/{s["n"]}   ·   {seconds:.2f} s', 22, teal, 700)
     add("</svg>")
+    return "\n".join(svg) + "\n"
+
+
+def trial_matrix():
+    """Display every trial, grouped by task, in the original repeat order."""
+    _, rows = demo()
+    ink, muted, teal = "#12383b", "#456460", "#006f64"
+    light, white = "#92ecda", "#fff"
+    svg = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 746" width="1200" height="746" role="img" aria-labelledby="title desc">',
+           '<title id="title">Five local models tested on one Mac</title>',
+           '<desc id="desc">Five synthetic tasks with three trials per model. Qwen3.5 9B passed all six reference trials but none of the refund trials. Qwen3.5 4B and Ministral each passed two different refund trials.</desc>']
+
+    def box(x, y, w, h, color, radius=0):
+        svg.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{color}" rx="{radius}" stroke="none" stroke-width="2"/>')
+
+    def line(path, color, width):
+        svg.append(f'<path d="{path}" fill="none" stroke="{color}" stroke-width="{width}" stroke-linejoin="round" stroke-linecap="round"/>')
+
+    def label(x, y, text, size=22, color=ink, weight=700, anchor="middle"):
+        svg.append(f'<text x="{x}" y="{y}" font-family="Arial, Helvetica, sans-serif" font-size="{size}" fill="{color}" '
+                   f'font-weight="{weight}" text-anchor="{anchor}">{escape(str(text))}</text>')
+
+    def mark(x, y, passed):
+        fill = teal if passed else "none"
+        stroke = teal if passed else "#8ea6a3"
+        svg.append(f'<circle cx="{x}" cy="{y}" r="10" fill="{fill}" stroke="{stroke}" stroke-width="2.3"/>')
+        if passed:
+            line(f"M{x - 5} {y}l3 4 7 -8", white, 2.4)
+
+    box(0, 0, 1200, 746, "#f7f8f3")
+    box(0, 0, 1200, 174, ink)
+    line("M44 37H80", light, 6)
+    label(94, 44, "LOCAL AI BENCHMARK    /    FIVE MODELS", 19, light, 700, "start")
+    label(1156, 44, "APPLE M1 PRO    ·    16 GiB", 18, "#d7e8e3", 700, "end")
+    label(44, 103, "Which tasks did each model pass?", 48, white, 700, "start")
+    label(45, 146, "Qwen3.5 9B passed all six reference trials. It fell short on all six refund trials.", 23, "#d7e8e3", 400, "start")
+    label(45, 226, "Model", 23, ink, 700, "start")
+    for x, name in [(411, "Reference"), (667, "Refund of 82"), (862, "Invoice"), (999, "Passes"), (1113, "Median")]:
+        label(x, 224, name)
+    for x, half in [(411, 113), (667, 113), (862, 56)]:
+        line(f"M{x - half} 239h{half * 2}", "#bfd1c8", 2)
+    columns = [(350, "K2", "Shelf"), (472, "K3", "Relay"), (606, "S1", "Limit 70"),
+               (728, "S2", "Limit 90"), (862, "E3", "Vendor")]
+    for x, _, title in columns + [(999, "", "of 15"), (1113, "", "time")]:
+        label(x, 268, title, 20, muted, 400)
+    summaries = {tag: summarize([r for r in rows if r["model"] == tag]) for tag in NAMES}
+    outcomes = {(r["model"], r["case"], r["repeat"]): r["accepted"] for r in rows}
+    order = sorted(summaries, key=lambda tag: (-summaries[tag]["accepted"], summaries[tag]["median_ms"]))
+    for i, tag in enumerate(order):
+        y = 312 + i * 64
+        box(26, y - 29, 1148, 60, "#eaf1ed" if i % 2 else white, 5)
+        label(44, y + 8, NAMES[tag], 24, ink, 700, "start")
+        for x, case, _ in columns:
+            for repeat in (1, 2, 3):
+                mark(x + (repeat - 2) * 31, y, outcomes[tag, case, repeat])
+        label(999, y + 9, summaries[tag]["accepted"], 26)
+        label(1113, y + 8, f'{summaries[tag]["median_ms"]/1000:.2f} s', 23, ink, 400)
+    mark(55, 648, True)
+    label(78, 656, "Full pass", 22, ink, 700, "start")
+    mark(226, 648, False)
+    label(249, 656, "Missed at least one check", 22, ink, 400, "start")
+    label(1154, 656, "Each circle is one trial. Five tasks, 75 responses.", 21, muted, 400, "end")
+    line("M44 682H1156", "#c6d7cf", 2)
+    label(44, 720, "A full pass required correct values, exact source IDs and the requested format.", 22, muted, 400, "start")
+    svg.append("</svg>")
     return "\n".join(svg) + "\n"
 
 
 if __name__ == "__main__":
     (ROOT / "examples" / "benchmark.svg").write_text(build(), encoding="utf-8")
     (ROOT / "examples" / "model-plot.svg").write_text(speed_plot(), encoding="utf-8")
+    (ROOT / "examples" / "trials.svg").write_text(trial_matrix(), encoding="utf-8")

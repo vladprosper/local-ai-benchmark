@@ -7,7 +7,7 @@ import unittest
 from unittest.mock import patch
 
 import bench
-from figure import build, speed_plot
+from figure import build, speed_plot, trial_matrix
 from scoring import score, validate, summarize
 
 
@@ -52,6 +52,9 @@ class EvidenceTests(unittest.TestCase):
 
     def test_plot_matches(self):
         self.assertEqual(speed_plot(), (bench.ROOT / "examples/model-plot.svg").read_text(encoding="utf-8"))
+
+    def test_trial_matrix_matches(self):
+        self.assertEqual(trial_matrix(), (bench.ROOT / "examples/trials.svg").read_text(encoding="utf-8"))
 
     def test_offline(self):
         with patch("bench.Local.api", side_effect=AssertionError):

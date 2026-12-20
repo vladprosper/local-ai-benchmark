@@ -2,9 +2,11 @@
 
 **I tested five local AI models on the same Mac.** Qwen3.5 9B passed all six reference trials. On two refund decisions, it failed the full acceptance check all six times. Would you pick the same model for both jobs?
 
-![Five local models on an Apple M1 Pro. Qwen3.5 9B passed seven of fifteen trials overall. Qwen3.5 4B and Ministral 3 3B each passed two refund trials.](examples/benchmark.svg)
+![Median response time versus full passes. Gemma 4 E2B was fastest at 0.35 seconds. Qwen3.5 9B took 1.12 seconds and had the most full passes, seven of fifteen.](examples/model-plot.svg)
 
-[Compare speed and full passes](examples/RESULTS.md) · [Inspect the five tasks](suite.json) · [See the model builds](models.json)
+[Compare results by job](examples/RESULTS.md) · [See all 75 trials](examples/trials.svg) · [Inspect the five tasks](suite.json) · [See the model builds](models.json)
+
+**What can a zero hide?** IBM’s Granite 4.1 3B found the right bin, shelf, key number and supporting record on all three lookup attempts. Each took less than 0.4 seconds. It used commas where the workflow required vertical bars, so all three missed the full pass. [See the answer and the earlier benchmark](examples/RESULTS.md#what-granite-got-right).
 
 This starter kit lets you compare models on the work you care about. Start with 75 measured responses to synthetic business questions, then substitute your own questions. The report separates **correct values, source IDs, output format and elapsed time**. Open any task to inspect the records, expected answer and each model’s actual response.
 
@@ -85,6 +87,6 @@ python3 -m unittest discover -s tests
 python3 figure.py
 ```
 
-The tests use saved data and simulated Ollama responses. The workload table and speed plot are generated directly from the offline demo.
+The tests use saved data and simulated Ollama responses. The workload table, speed plot and trial chart are generated directly from the offline demo.
 
 Vladimir Stojanovski · [The Sovereign AI Enterprise](https://thesovereignai.substack.com/) · Independent project
