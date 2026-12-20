@@ -8,7 +8,7 @@ I tested five local models on an Apple M1 Pro with 16 GiB of memory. This worked
 
 ![Trial results by task. Qwen3.5 9B passed six reference trials and one invoice trial. Qwen3.5 4B passed twice with a refund limit of $70 and Ministral 3 3B passed twice with a limit of $90.](trials.svg)
 
-The customer asks for the same **$82 refund** in both cases. Only the automatic approval limit changes. We use dollars here to make the example easy to read. The original prompts specify no currency.
+The customer asks for the same **$82 refund** in both cases. The only change in the business records is the automatic approval limit. The two tasks also use different sampling seeds, so we cannot attribute differences in the replies to the limit alone. Dollar signs are illustrative.
 
 | Case | Refund requested | Approval limit | Expected action | Model with two full passes |
 | --- | ---: | ---: | --- | --- |
@@ -53,13 +53,27 @@ On the [shelf lookup, K2](../suite.json), an old note put the rope in a white bi
 blue, D, 17 [F2]
 ```
 
-The bin color, shelf, key number and source were all correct. The three responses took 399.6, 396.4 and 396.4 milliseconds. A person could use that answer immediately. The automated workflow required `blue | D | 17 | [F2]`, so the format check failed each time.
+The bin color, shelf, key number and source were all correct. The three responses took 399.6, 396.4 and 396.4 milliseconds. If I were looking for the rope, I could use that answer immediately. The automated workflow required `blue | D | 17 | [F2]`, so the format check failed each time.
+
+Here is how the five models handled that one lookup. “Values and source” counts replies where the parser recognized all three values **and** the exact source set together. A full pass also requires the requested format. Times are medians for K2 alone.
+
+| Model | Values and source | Full passes | Median time |
+| --- | ---: | ---: | ---: |
+| Qwen3.5 4B | 0/3 | 0/3 | 782.0 ms |
+| Qwen3.5 9B | 3/3 | 3/3 | 1,060.1 ms |
+| Granite 4.1 3B | 3/3 | 0/3 | 396.4 ms |
+| Gemma 4 E2B | 3/3 | 0/3 | 306.2 ms |
+| Ministral 3 3B | 0/3 | 0/3 | 414.7 ms |
+
+For a person reading the result, I’d test Granite and Gemma on more lookups. For software importing the answer directly, I’d start with Qwen3.5 9B. Check the [original replies](recorded.json) before ruling out a model. For example, Qwen3.5 4B wrote `Blue, Shelf D, Key 17 | [F2]`. The extra labels kept the parser from recognizing the values.
 
 Granite also returned the right vendor, lead and amount on all three invoice trials. It omitted the signed vendor change from its citations every time. That leaves a reviewer without the evidence for paying Orion.
 
 ## What happened when I changed the benchmark?
 
-In my earlier Fieldbook 2.0 benchmark, **Granite 4.1 3B led with 66.7/100** and paired five of six facts with the correct citations. The next highest citation count was three. That test gave 80 points to automated checks and 20 to two writing samples.
+For research where I need to trace each fact to a source, **IBM’s Granite 4.1 3B is the first model I’d test**. In my earlier Fieldbook 2.0 benchmark, Granite paired five of six facts with the correct citations. Gemma came closest with three. Granite also led overall with 66.7/100.
+
+For drafting and editing, I’d try Qwen3.5 9B and Gemma first. Both scored 12/20 across the two writing tasks, ahead of Granite at 10/20. The same five models took both parts of the test. The combined score gave 80 points to automated checks and 20 to writing.
 
 ![Earlier Fieldbook 2.0 results. Granite led on the combined score and correctly cited facts. The table below lists every model.](fieldbook-2.svg)
 
@@ -100,7 +114,7 @@ Orion, Ana, 494 [L2, L1, L4]
 2. The second passed every check.
 3. The third preserved the values and citations but used commas in place of the required vertical bars.
 
-For a controlled contrast, inspect S1 and S2. A request for 82 requires review when the current limit is 70 and qualifies for automatic approval when the limit is 90. Qwen3.5 9B returned REVIEW as its first field in all six trials. That choice was correct three times. It never supplied all three required values correctly.
+Try the two [refund scenarios](#which-job-do-you-need-done) next. Qwen3.5 9B returned REVIEW as its first field in all six trials. That choice was correct three times. It never supplied all three required values correctly.
 
 ## What this table can support
 

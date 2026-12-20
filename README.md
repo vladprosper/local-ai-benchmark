@@ -1,14 +1,20 @@
 # Local AI Benchmark
 
-**I tested five local AI models on the same Mac.** Qwen3.5 9B passed all six reference trials. It missed at least one requirement on every refund trial. Would you pick the same model for both jobs?
+**I tested five local AI models on the same Mac.** In my [earlier benchmark](examples/RESULTS.md#what-happened-when-i-changed-the-benchmark), IBM’s Granite 4.1 3B led on citations. In the newer test below, it scored zero full passes. I’d still try Granite first for research where I need to trace each fact to a source.
+
+The chart covers 75 responses to five synthetic tasks from Fieldbook 4.3. Each model tried each task three times.
 
 ![Gemma 4 E2B had the shortest median response time at 0.35 seconds. Qwen3.5 9B took 1.12 seconds and had the most full passes, seven of fifteen.](examples/model-plot.svg)
 
 [Results by job](examples/RESULTS.md) · [All 75 trials](examples/trials.svg) · [How to reproduce the test](REPRODUCING.md) · [Method and scoring](METHOD.md)
 
-**What can a zero hide?** IBM’s Granite 4.1 3B found the right bin, shelf, key number and source on all three attempts. Each took less than 0.4 seconds. The reply used commas where the workflow required vertical bars. [See the answer and the earlier benchmark Granite led](examples/RESULTS.md#what-granite-got-right).
+## Choose the model for the job
 
-The chart covers five selected synthetic tasks from Fieldbook 4.3, each repeated three times per model. This small sample shows how to evaluate a workflow. It cannot establish a general model ranking.
+**Checking sources.** In my [earlier Fieldbook 2.0 test](examples/RESULTS.md#what-happened-when-i-changed-the-benchmark), **Granite paired 5 of 6 facts with the right citations**. Gemma came closest with 3. On the two writing tasks in that same test, Gemma and Qwen3.5 9B each scored 12/20 to Granite’s 10/20.
+
+**Looking up a shelf location.** In the [4.3 sample above](examples/RESULTS.md#what-granite-got-right), Granite got the bin, shelf, key number and source right three times, each in under 0.4 seconds. A person could use its answer immediately. The software expected vertical bars and got commas. Qwen3.5 9B met every requirement on all three attempts.
+
+Before you compare models, decide who will use the answer and which errors would make it unusable. The demo lets you inspect each reply and decide whether my checks fit your work.
 
 ## Start here
 
