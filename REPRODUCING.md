@@ -15,7 +15,9 @@ python3 bench.py demo
 python3 figure.py
 ```
 
-The demo should show five models with 15 responses each. Look for **11 full passes** in total. The tests compare the three generated figures with the saved SVGs. If you cloned the project, `git diff -- examples` should show no changes after regeneration on a clean checkout.
+The demo should show five models with 15 responses each. Look for **11 full passes** in total. The tests compare the four generated figures with the saved SVGs. If you cloned the project, `git diff -- examples` should show no changes after regeneration on a clean checkout.
+
+Open `dashboard.html` next to the report. With all three weights at 1 and strict format off, look for **23 accepted replies**. Select **Review changes** to see the 12 extra replies. Enable strict format to return to 11. Check [the dashboard rules](METHOD.md#interactive-dashboard) before interpreting any changes. The standalone version works without a server.
 
 The demo scores the existing extract. To see whether a model will produce the same text today, capture a fresh run.
 

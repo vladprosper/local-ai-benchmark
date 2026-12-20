@@ -6,6 +6,8 @@ I tested five local models on an Apple M1 Pro with 16 GiB of memory. This worked
 
 ## Which job do you need done?
 
+[Try these replies in the dashboard](https://vladprosper.github.io/local-ai-benchmark/). The chart below uses the original strict rules. The dashboard opens with flexible formatting so you can inspect the 12 additional replies that would pass.
+
 ![Trial results by task. Qwen3.5 9B passed six reference trials and one invoice trial. Qwen3.5 4B passed twice with a refund limit of $70 and Ministral 3 3B passed twice with a limit of $90.](trials.svg)
 
 The customer asks for the same **$82 refund** in both cases. The only change in the business records is the automatic approval limit. The two tasks also use different sampling seeds, so we cannot attribute differences in the replies to the limit alone. Dollar signs are illustrative.

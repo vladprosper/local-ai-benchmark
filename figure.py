@@ -181,7 +181,59 @@ def trial_matrix():
     return "\n".join(svg) + "\n"
 
 
+def dashboard_preview():
+    """Show the dashboard's opening comparison without changing the saved grades."""
+    _, rows = demo()
+    ink, sea, light = "#102f33", "#087363", "#8de5c6"
+    parts = ['<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="504" viewBox="0 0 1200 504" role="img" aria-labelledby="title desc">',
+             '<title id="title">Would you accept this answer?</title>',
+             '<desc id="desc">The dashboard compares strict passes with replies matching the values and exact citations regardless of format.</desc>']
+
+    def box(x, y, w, h, color, r=0):
+        parts.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{color}" rx="{r}"/>')
+
+    def label(x, y, text, size=22, color=ink, weight=400, anchor="start"):
+        parts.append(f'<text x="{x}" y="{y}" fill="{color}" font-family="Arial, Helvetica, sans-serif" '
+                     f'font-size="{size}" font-weight="{weight}" text-anchor="{anchor}">{escape(str(text))}</text>')
+
+    def counts(group):
+        return (sum(r["accepted"] for r in group),
+                sum(r["values"] and r["sources"] for r in group))
+
+    strict, flex = counts(rows)
+    box(0, 0, 1200, 504, "#f5f8f4")
+    box(0, 0, 1200, 153, ink)
+    for n, width in enumerate([22, 34, 14]):
+        box(43, 26 + n * 9, width, 5, light)
+    label(92, 45, "LOCAL AI BENCHMARK    /    INTERACTIVE", 19, light, 700)
+    label(41, 114, "Would you accept this answer?", 48, "white", 700)
+    box(878, 48, 279, 60, light, 12)
+    label(1017, 86, "Open dashboard  ↗", 24, ink, 700, "middle")
+    box(40, 184, 328, 278, "#ddf2e9", 14)
+    label(65, 226, f"{len(rows)} SAVED REPLIES", 18, sea, 700)
+    label(65, 302, f"{strict} → {flex}", 62, ink, 700)
+    label(65, 340, "accepted replies", 26, ink, 700)
+    label(65, 390, "Same values and sources.", 21)
+    label(65, 422, "Only the format rule changes.", 21)
+    label(410, 211, "Passes per model", 23, ink, 700)
+    label(999, 211, "Strict", 20, ink, 700, "end")
+    label(1155, 211, "Flexible", 20, sea, 700, "end")
+    tally = [(name, [r for r in rows if r["model"] == tag]) for tag,name in NAMES.items()]
+    for i,(name,group) in enumerate(sorted(tally, key=lambda item: -counts(item[1])[1])):
+        y = 254 + i*47
+        a,b = counts(group)
+        label(410, y + 7, name, 23, ink, 600)
+        box(608, y - 9, 300, 17, "#dfe8e2", 4)
+        box(608, y - 9, b * 300 / len(group), 17, "#43c3a2", 4)
+        box(608, y - 9, a * 300 / len(group), 17, ink, 3)
+        label(999, y + 7, f"{a}/{len(group)}", 22, ink, 400, "end")
+        label(1155, y + 7, f"{b}/{len(group)}", 22, sea, 700, "end")
+    parts.append("</svg>")
+    return "\n".join(parts) + "\n"
+
+
 if __name__ == "__main__":
     (ROOT / "examples" / "benchmark.svg").write_text(build(), encoding="utf-8")
     (ROOT / "examples" / "model-plot.svg").write_text(speed_plot(), encoding="utf-8")
     (ROOT / "examples" / "trials.svg").write_text(trial_matrix(), encoding="utf-8")
+    (ROOT / "examples" / "dashboard.svg").write_text(dashboard_preview(), encoding="utf-8")

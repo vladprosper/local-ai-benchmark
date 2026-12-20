@@ -1,6 +1,16 @@
 # Local AI Benchmark
 
-**I tested five local AI models on the same Mac.** In my [earlier benchmark](examples/RESULTS.md#what-happened-when-i-changed-the-benchmark), IBM’s Granite 4.1 3B led on citations. In the newer test below, it scored zero full passes. I’d still try Granite first for research where I need to trace each fact to a source.
+**I tested five local AI models on the same Mac.** My software accepted 11 of 75 replies. Another 12 had the right values and source IDs but missed the required format. Would you accept them?
+
+**[Open the interactive dashboard →](https://vladprosper.github.io/local-ai-benchmark/)** · No install or model download required
+
+[![Compare the five models. With the same recorded answers, accepting other formats increases the pass count from 11 to 23. Open the interactive dashboard.](examples/dashboard.svg)](https://vladprosper.github.io/local-ai-benchmark/)
+
+Select **Review changes** and filter by **Granite 4.1 3B**. You’ll see three replies a person could use to find a rope. Turn **Strict format** on and see why the software rejected them. Or select **Refunds** under workload weights to see which model leads on that job alone.
+
+The dashboard starts with exact source IDs required and strict formatting off. **Use original rules** restores the original checks. You can change weights, set a response deadline and decide the minimum score. [How scoring works](METHOD.md#interactive-dashboard)
+
+## How fast were the five models?
 
 The chart covers 75 responses to five synthetic tasks from Fieldbook 4.3. Each model tried each task three times.
 
@@ -45,7 +55,9 @@ python3 bench.py demo
 
 If the version is below 3.10, select a newer interpreter for every command. For example, use `python3.12 bench.py demo` if Python 3.12 is installed. On Windows, try `py -3.12` in place of `python3`.
 
-**What to expect.** The terminal prints five model summaries and the path to a local `index.html`. Open it in a browser. The demo covers **75 recorded responses, including 11 full passes**. Values and Sources measure what the parser recognizes. Read the replies before treating a missed check as a reasoning error.
+**What to expect.** The terminal prints five model summaries and the path to a local `index.html`. Open it in a browser and follow **Explore the interactive dashboard**, or open the adjacent `dashboard.html` directly. Both work offline. Every new run and replay also gets its own standalone dashboard. Local reports include the answers and records, so keep them private.
+
+The original report covers **75 recorded responses, including 11 full passes**. Values and Sources measure what the parser recognizes. Read the replies before treating a missed check as a reasoning error.
 
 Select **Invoice** and expand **E3**. Compare Qwen3.5 9B’s first two replies.
 
@@ -90,6 +102,8 @@ python3 -m unittest discover -s tests
 python3 figure.py
 ```
 
-Tests use saved data and simulated Ollama responses. The figure script rebuilds the workload table, speed plot and trial chart from [the 75 recorded replies](examples/recorded.json). The architecture diagram and historical Fieldbook 2.0 chart are separate static illustrations.
+Tests use saved data and simulated Ollama responses. The figure script rebuilds the dashboard preview, workload table, speed plot and trial chart from [the 75 recorded replies](examples/recorded.json). The architecture diagram and historical Fieldbook 2.0 chart are separate static illustrations.
+
+For contributors, `python3 dashboard.py` rebuilds only the public example data. Run `node --test tests/dashboard.test.js` to check the interactive scoring logic if you have Node.js 20 or newer. Using the dashboard does not require Node.js.
 
 Vladimir Stojanovski · [The Sovereign AI Enterprise](https://thesovereignai.substack.com/) · Independent project · [MIT license](LICENSE)

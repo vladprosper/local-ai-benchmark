@@ -36,9 +36,10 @@ Each command that produces a report writes a new directory. `check` prints the v
 | `responses.jsonl` | run | One row per measured response in capture order, including the termination reason and elapsed milliseconds |
 | `complete.json` | run | SHA-256 checksums of the manifest and response log after a completed run |
 | `scores.json`, `index.html` | demo, run, replay | Per-response grades and a self-contained report |
+| `dashboard.html` | demo, run, replay | Interactive copy of this run with records, keys, checks and raw replies |
 | `comparison.json` | replay with `--compare-demo` | Counts and differences against the published example |
 
-New manifests record the local port and a `source` object. Its `commit` is the Git HEAD when available, or null for a ZIP or unavailable Git. Its `sha256` values identify the actual runner, scorer, report generator and stylesheet, including uncommitted changes. The commit alone cannot establish a clean checkout.
+New manifests record the local port and a `source` object. Its `commit` is the Git HEAD when available, or null for a ZIP or unavailable Git. Its `sha256` values identify the runner, scorer, report generator, dashboard code and styles, including uncommitted changes. The commit alone cannot establish a clean checkout.
 
 Replay verifies the receipt and response IDs. It uses the current scorer and report code and warns when recorded file hashes differ. Older manifests lack these hashes. Keep the original checkout for byte-for-byte comparisons. Local checksums help detect changes but cannot authenticate an experiment.
 
@@ -55,6 +56,18 @@ Decide before running whether your workflow needs a machine-readable answer. The
 | Speed | Median elapsed wall time across the selected responses, including failures. No speed bonus. |
 
 A response stopped by the output cap receives no credit. A missing response prevents a completed report. Values and Sources measure what a deterministic parser recognized. A labeled answer with an extra trailing separator can lose both checks even if a person can read the correct answer. See [the K3 reader test](REPRODUCING.md#what-reproduced) and the [invoice walkthrough](examples/RESULTS.md#a-worked-invoice-decision). Read the underlying text before diagnosing a failure.
+
+## Interactive dashboard
+
+The [public example](https://vladprosper.github.io/local-ai-benchmark/) uses only the 75 bundled synthetic answers. The standalone dashboard next to each local report embeds the corresponding run. There are no uploads, model calls or external scripts. Keep local reports outside the published `docs/` folder.
+
+The opening view requires Values and Sources. It accepts 23 of 75 saved replies, including the 11 original full passes. Every switch reuses the same parser checks. Turning off Format cannot recover unrecognized values. Disabling Sources removes the exact-ID requirement, but strict formatting still requires a bracketed list.
+
+- Assign each job a weight from 0 to 5. Each included reply carries that weight. Select a job name to isolate it. In a prompt probe, compare one condition at a time.
+- A reply must satisfy every enabled check and finish within the selected time limit, including any loading time. For a model’s score, divide the weight of its passing replies by the weight of all its included replies. Ties share a rank. The original score marker uses the same mix with all original checks and no deadline.
+- A model needs at least one pass and a score at or above the minimum to qualify. The opening 50% is an example. The original benchmark specified no qualification threshold. **Use original rules** returns to equal weights, strict checks, no deadline and a zero minimum.
+- Raw counts and median times use the selected jobs without multiplying by weight. A zero weight excludes the job. Inspecting one model, task or outcome filters the evidence only.
+- **Review changes** compares individual replies with their original full-pass status. The original report and files are unchanged. **Reset** returns to the opening example.
 
 ## Your own questions
 

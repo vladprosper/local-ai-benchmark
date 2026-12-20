@@ -8,9 +8,13 @@ import io
 
 import bench
 import dashboard
+from figure import dashboard_preview
 
 
 class DashboardTests(unittest.TestCase):
+    def test_preview_matches(self):
+        self.assertEqual(dashboard_preview(), (bench.ROOT / "examples/dashboard.svg").read_text(encoding="utf-8"))
+
     def test_public_example(self):
         meta, rows = bench.demo()
         stored = (dashboard.DOCS / "example.js").read_text(encoding="utf-8")
