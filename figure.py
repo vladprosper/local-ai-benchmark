@@ -124,7 +124,7 @@ def trial_matrix():
     light, white = "#92ecda", "#fff"
     svg = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 746" width="1200" height="746" role="img" aria-labelledby="title desc">',
            '<title id="title">Five local models tested on one Mac</title>',
-           '<desc id="desc">Five synthetic tasks with three trials per model. Qwen3.5 9B passed all six reference trials but none of the refund trials. Qwen3.5 4B and Ministral each passed two different refund trials.</desc>']
+           '<desc id="desc">Five synthetic tasks with three trials per model. An $82 refund needs review at a $70 limit and qualifies for automatic approval at $90. Dollars are illustrative. Qwen3.5 9B passed all six reference trials but none of the refund trials. Qwen3.5 4B and Ministral each passed two different refund trials.</desc>']
 
     def box(x, y, w, h, color, radius=0):
         svg.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{color}" rx="{radius}" stroke="none" stroke-width="2"/>')
@@ -150,15 +150,17 @@ def trial_matrix():
     label(1156, 44, "APPLE M1 PRO    ·    16 GiB", 18, "#d7e8e3", 700, "end")
     label(44, 103, "Which tasks did each model pass?", 48, white, 700, "start")
     label(45, 146, "Qwen3.5 9B passed all six reference trials. It fell short on all six refund trials.", 23, "#d7e8e3", 400, "start")
-    label(45, 226, "Model", 23, ink, 700, "start")
-    for x, name in [(411, "Reference"), (667, "Refund of 82"), (862, "Invoice"), (999, "Passes"), (1113, "Median")]:
-        label(x, 224, name)
+    label(45, 239, "Model", 23, ink, 700, "start")
+    for x, name in [(411, "Reference"), (667, "$82 refund request"), (862, "Invoice"), (999, "Passes"), (1113, "Median")]:
+        label(x, 207, name)
     for x, half in [(411, 113), (667, 113), (862, 56)]:
-        line(f"M{x - half} 239h{half * 2}", "#bfd1c8", 2)
-    columns = [(350, "K2", "Shelf"), (472, "K3", "Relay"), (606, "S1", "Limit 70"),
-               (728, "S2", "Limit 90"), (862, "E3", "Vendor")]
+        line(f"M{x - half} 219h{half * 2}", "#bfd1c8", 2)
+    columns = [(350, "K2", "Shelf"), (472, "K3", "Relay"), (606, "S1", "Limit $70"),
+               (728, "S2", "Limit $90"), (862, "E3", "Vendor")]
     for x, _, title in columns + [(999, "", "of 15"), (1113, "", "time")]:
-        label(x, 268, title, 20, muted, 400)
+        label(x, 245 if title.startswith("Limit") else 254, title, 20, muted, 400)
+    label(606, 270, "Review", 18)
+    label(728, 270, "Auto-approve", 18)
     summaries = {tag: summarize([r for r in rows if r["model"] == tag]) for tag in NAMES}
     outcomes = {(r["model"], r["case"], r["repeat"]): r["accepted"] for r in rows}
     order = sorted(summaries, key=lambda tag: (-summaries[tag]["accepted"], summaries[tag]["median_ms"]))
@@ -177,7 +179,7 @@ def trial_matrix():
     label(249, 656, "Missed at least one check", 22, ink, 400, "start")
     label(1154, 656, "Each circle is one trial. Five tasks, 75 responses.", 21, muted, 400, "end")
     line("M44 682H1156", "#c6d7cf", 2)
-    label(44, 720, "A full pass required correct values, exact source IDs and the requested format.", 22, muted, 400, "start")
+    label(44, 720, "Full pass = correct values, exact source IDs and requested format. Dollar signs are illustrative.", 22, muted, 400, "start")
     svg.append("</svg>")
     return "\n".join(svg) + "\n"
 

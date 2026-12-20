@@ -2,13 +2,20 @@
 
 I tested five local models on an Apple M1 Pro with 16 GiB of memory. This worked example uses **75 recorded responses** from December 19, 2026. Each model saw five fictional tasks three times. The questions cover a revised invoice, two versions of a refund rule and two reference lookups.
 
-[Back to the kit](../README.md) · [Questions and keys](../suite.json) · [Measured outputs](recorded.json)
+[Back to the kit](../README.md) · [Questions and keys](../suite.json) · [Measured outputs](recorded.json) · [Fresh run comparison](../REPRODUCING.md#what-reproduced)
 
 ## Which job do you need done?
 
-![Trial results by task. Qwen3.5 9B passed six reference trials and one invoice trial. Qwen3.5 4B passed twice with a refund limit of 70 and Ministral 3 3B passed twice with a limit of 90.](trials.svg)
+![Trial results by task. Qwen3.5 9B passed six reference trials and one invoice trial. Qwen3.5 4B passed twice with a refund limit of $70 and Ministral 3 3B passed twice with a limit of $90.](trials.svg)
 
-Ministral 3 3B and Qwen3.5 4B each passed two refund trials. They passed on different questions. The request was always 82. Qwen passed twice when the limit was 70 and the request needed review. Ministral passed twice when the limit was 90 and the request qualified for automatic approval.
+The customer asks for the same **$82 refund** in both cases. Only the automatic approval limit changes. We use dollars here to make the example easy to read. The original prompts specify no currency.
+
+| Case | Refund requested | Approval limit | Expected action | Model with two full passes |
+| --- | ---: | ---: | --- | --- |
+| S1 | $82 | $70 | Send for director review | Qwen3.5 4B |
+| S2 | $82 | $90 | Approve automatically | Ministral 3 3B |
+
+The two models tied on refund passes, but they passed on different questions. A full pass also required the controlling policy code, the correct limit, the exact source IDs and the requested format.
 
 Each cell below counts responses that passed every check. Median elapsed time covers all 15 responses for that model.
 
@@ -26,7 +33,7 @@ On this small sample, Qwen3.5 9B merited a closer look for reference work. No mo
 
 ## Where did the responses fall short?
 
-Each column is a separate count out of 15. A response may pass several checks. The full pass column counts their intersection.
+Each column is a separate count out of 15. Values and Sources count matches recognized by the [parser](../METHOD.md#scoring). A missed check can reflect an unexpected layout. A full pass requires all three checks on the same reply.
 
 | Model | All three values | Exact source set | Format | Full pass |
 | --- | ---: | ---: | ---: | ---: |
@@ -50,7 +57,23 @@ The bin color, shelf, key number and source were all correct. The three response
 
 Granite also returned the right vendor, lead and amount on all three invoice trials. It omitted the signed vendor change from its citations every time. That leaves a reviewer without the evidence for paying Orion.
 
-**Earlier comparison.** In my December 2026 Fieldbook 2.0 benchmark, Granite 4.1 3B led the five models with **66.7/100** and paired **five of six facts** with the correct citations. That suite allocated 80 points to automated checks and 20 to two writing samples scored by one reviewer. The tasks and weights differed from this kit. The 75 responses here come from Fieldbook 4.3 and cannot reproduce the 2.0 score.
+## What happened when I changed the benchmark?
+
+In my earlier Fieldbook 2.0 benchmark, **Granite 4.1 3B led with 66.7/100** and paired five of six facts with the correct citations. The next highest citation count was three. That test gave 80 points to automated checks and 20 to two writing samples.
+
+![Earlier Fieldbook 2.0 results. Granite led on the combined score and correctly cited facts. The table below lists every model.](fieldbook-2.svg)
+
+| Model | Automated /80 | Writing /20 | Overall /100 | Facts correctly cited /6 |
+| --- | ---: | ---: | ---: | ---: |
+| Granite 4.1 3B | 56.67 | 10 | 66.7 | 5 |
+| Qwen3.5 9B | 46.11 | 12 | 58.1 | 1 |
+| Gemma 4 E2B | 42.50 | 12 | 54.5 | 3 |
+| Qwen3.5 4B | 45.28 | 6 | 51.3 | 1 |
+| Ministral 3 3B | 21.39 | 6 | 27.4 | 0 |
+
+These historical figures come from my December 19, 2026 Fieldbook 2.0 writing review. One reviewer scored two shuffled writing samples per model before revealing the model names. That reviewer had seen parts of the outputs during development. Each writing score out of five counted twice. The overall column is rounded to one decimal. Citation counts are shown separately.
+
+The tasks and weights changed between studies. This chart documents the earlier results. The public kit reproduces the **Fieldbook 4.3 subset** above, so its 75 answers cannot regenerate the 2.0 scores.
 
 ## A worked invoice decision
 

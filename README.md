@@ -1,28 +1,47 @@
 # Local AI Benchmark
 
-**I tested five local AI models on the same Mac.** Qwen3.5 9B passed all six reference trials. On two refund decisions, it failed the full acceptance check all six times. Would you pick the same model for both jobs?
+**I tested five local AI models on the same Mac.** Qwen3.5 9B passed all six reference trials. It missed at least one requirement on every refund trial. Would you pick the same model for both jobs?
 
-![Median response time versus full passes. Gemma 4 E2B was fastest at 0.35 seconds. Qwen3.5 9B took 1.12 seconds and had the most full passes, seven of fifteen.](examples/model-plot.svg)
+![Gemma 4 E2B had the shortest median response time at 0.35 seconds. Qwen3.5 9B took 1.12 seconds and had the most full passes, seven of fifteen.](examples/model-plot.svg)
 
-[Compare results by job](examples/RESULTS.md) · [See all 75 trials](examples/trials.svg) · [Inspect the five tasks](suite.json) · [See the model builds](models.json)
+[Results by job](examples/RESULTS.md) · [All 75 trials](examples/trials.svg) · [How to reproduce the test](REPRODUCING.md) · [Method and scoring](METHOD.md)
 
-**What can a zero hide?** IBM’s Granite 4.1 3B found the right bin, shelf, key number and supporting record on all three lookup attempts. Each took less than 0.4 seconds. It used commas where the workflow required vertical bars, so all three missed the full pass. [See the answer and the earlier benchmark](examples/RESULTS.md#what-granite-got-right).
+**What can a zero hide?** IBM’s Granite 4.1 3B found the right bin, shelf, key number and source on all three attempts. Each took less than 0.4 seconds. The reply used commas where the workflow required vertical bars. [See the answer and the earlier benchmark Granite led](examples/RESULTS.md#what-granite-got-right).
 
-This starter kit lets you compare models on the work you care about. Start with 75 measured responses to synthetic business questions, then substitute your own questions. The report separates **correct values, source IDs, output format and elapsed time**. Open any task to inspect the records, expected answer and each model’s actual response.
+The chart covers five selected synthetic tasks from Fieldbook 4.3, each repeated three times per model. This small sample shows how to evaluate a workflow. It cannot establish a general model ranking.
 
-The graphic uses a small, selected subset of my December 2026 Fieldbook 4.3 experiment, rescored with this kit. A zero means no response passed every check. A model can still get the business decision right. The five tasks illustrate a method and are too few to establish a general ranking.
+## Start here
 
-## Try it offline
+| Goal | Command | What you need |
+| --- | --- | --- |
+| Inspect the published answers | `python3 bench.py demo` | Python 3.10+ |
+| Check installed builds | `python3 bench.py check` | Python and an idle local Ollama server with the [five pinned models](models.json) |
+| Generate new answers | `python3 bench.py run` | Same setup as `check` |
+| Rescore a completed run | `python3 bench.py replay runs/first` | Python and a completed live run at that path |
 
-You need Python 3.10 or newer. The demo uses only the standard library, with no model downloads, API keys or network calls.
+### Get the kit
+
+[Download the ZIP](https://github.com/vladprosper/local-ai-benchmark/archive/refs/heads/main.zip), extract it and open a terminal in the folder containing `bench.py`. Or use Git.
 
 ```sh
 git clone https://github.com/vladprosper/local-ai-benchmark.git
 cd local-ai-benchmark
+```
+
+### Try it offline
+
+Check the interpreter first. The demo uses only the Python standard library. It makes no model calls and needs no account or API key.
+
+```sh
+python3 --version
 python3 bench.py demo
 ```
 
-Open the printed `index.html` path in a browser. Select **Reconciliation**, then expand **E3**. Look at Qwen3.5 9B’s first two trials.
+If the version is below 3.10, select a newer interpreter for every command. For example, use `python3.12 bench.py demo` if Python 3.12 is installed. On Windows, try `py -3.12` in place of `python3`.
+
+**What to expect.** The terminal prints five model summaries and the path to a local `index.html`. Open it in a browser. The demo covers **75 recorded responses, including 11 full passes**. Values and Sources measure what the parser recognizes. Read the replies before treating a missed check as a reasoning error.
+
+Select **Invoice** and expand **E3**. Compare Qwen3.5 9B’s first two replies.
 
 ```text
 Orion | Ana | 494 | [L2,L3,L4]
@@ -33,13 +52,13 @@ Both give the right vendor, project lead and invoice amount. Only the second cit
 
 ## How it works on a Mac
 
-![A Python runner sends each task to one local Ollama model at a time. New responses and saved examples use the same scorer and report. The answer key goes only to the scorer.](examples/mac-architecture.svg)
+![A Python runner sends each task to one local Ollama model at a time. Saved responses and fresh responses use the same scorer and report. The answer key goes only to the scorer.](examples/mac-architecture.svg)
 
-The Mac in the diagram is the machine I used for the recorded examples. You can replay them on a different computer. The demo and a new run use the same [scoring rules](METHOD.md#scoring), so you can inspect how an answer earned or lost credit before installing a model.
+The diagram shows the original Mac. You can replay the saved answers on another computer. [The reader test](REPRODUCING.md#what-reproduced) explains exactly what matched when I downloaded the kit and ran the five models again.
 
-## Run the benchmark on your machine
+## Try one installed model
 
-Use a dedicated, idle [Ollama](https://ollama.com/) instance with local models already installed. Start with one model. Check its exact name with `ollama list`. If your build or Ollama version differs from the recorded versions, use exploration mode.
+Use a dedicated, idle [Ollama](https://ollama.com/) instance. Use `ollama list` to find the exact local tag and substitute it below. The kit never downloads a model. Exploration mode accepts other builds and records their identifiers.
 
 ```sh
 python3 bench.py check --models qwen3.5:4b-q4_K_M --explore
@@ -47,46 +66,24 @@ python3 bench.py run --models qwen3.5:4b-q4_K_M --explore --out runs/first
 python3 bench.py replay runs/first
 ```
 
-Replace the example tag with your installed tag. Add a second tag after the first to compare them. Each model needs to support the chat request, including `think=false`. The runner sends requests to `127.0.0.1:11434` and releases each tested model before moving on. Use `--port` for another local port. It never pulls missing models.
+Add more tags after `--models` to compare them. The runner uses one model at a time. A model must accept the chat request, including `think=false`. The default is `127.0.0.1:11434`. Add `--port 11435` to both `check` and `run` if your server uses that port.
 
-To check all five reference builds against their recorded digests, quantization and Ollama version, run the following with no overrides.
+**Keep your runs private.** The manifest contains the full task set. The HTML includes source records and model replies. The default `runs/` and `private/` folders are ignored by Git. Review exports before sharing.
 
-```sh
-python3 bench.py check
-python3 bench.py run --device "Your accelerator and memory details"
-```
+## Choose your next experiment
 
-A mismatch stops the pinned run. Tags can change over time. Exploration mode records what you actually used. A fresh run can produce different answers and timings even with matching builds.
+- [Reproduce the five-model comparison](REPRODUCING.md#run-all-five-models) and compare exact replies, individual checks and full passes with the demo.
+- [Design your own tasks](METHOD.md#your-own-questions) by adapting a copy of [suite.json](suite.json). Define the acceptance criteria first.
+- [Test prompt sensitivity](METHOD.md#optional-example-sensitivity-check) with `--probe`. This triples the number of requests.
+- [Troubleshoot a run](REPRODUCING.md#troubleshooting) or use `python3 bench.py run --help` for all live options.
 
-## Make it your benchmark
-
-1. Pick a decision you make repeatedly. Decide what would disqualify an answer before you test any model.
-2. Copy `suite.json` into the ignored `private/` directory. Replace the examples with fictional records that reflect your work. Include an obsolete instruction or a change that affects only one field.
-3. Have another person check the expected values and required sources. The runner sends only the instructions, records and question to the model.
-4. Run the same suite on each candidate. Inspect the misses before comparing speed. Try your preferred setup on fresh cases before relying on it.
-
-```sh
-mkdir -p private
-cp suite.json private/my-suite.json
-# Edit your copy first.
-python3 bench.py run --suite private/my-suite.json --models qwen3.5:4b-q4_K_M --explore
-```
-
-**Keep your runs private.** The manifest contains your full task set, and the HTML report includes source records and model answers. Review any export before sharing it. The default `runs/` and `private/` folders are ignored by Git.
-
-## Does an example change the answer?
-
-Add `--probe` to run each task with plain instructions and two different format examples. This triples the requests. Inspect the **Exact echoes** column and compare full passes across conditions. A literal match alone cannot explain why the model produced it.
-
-[Method, scoring rules and limitations](METHOD.md) · [Recorded answers](examples/recorded.json) · [MIT license](LICENSE)
-
-### Rebuild and test
+## Rebuild and test
 
 ```sh
 python3 -m unittest discover -s tests
 python3 figure.py
 ```
 
-The tests use saved data and simulated Ollama responses. The workload table, speed plot and trial chart are generated directly from the offline demo.
+Tests use saved data and simulated Ollama responses. The figure script rebuilds the workload table, speed plot and trial chart from [the 75 recorded replies](examples/recorded.json). The architecture diagram and historical Fieldbook 2.0 chart are separate static illustrations.
 
-Vladimir Stojanovski · [The Sovereign AI Enterprise](https://thesovereignai.substack.com/) · Independent project
+Vladimir Stojanovski · [The Sovereign AI Enterprise](https://thesovereignai.substack.com/) · Independent project · [MIT license](LICENSE)

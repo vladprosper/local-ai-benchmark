@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 738" width="1200" height="738" role="img" aria-labelledby="title desc">
+<title id="title">Granite led the earlier Fieldbook 2.0 benchmark</title>
+<desc id="desc">IBM Granite 4.1 3B scored 66.7 out of 100 and correctly cited five of six facts. All five models are included. This earlier comparison uses different tasks and scoring from the public starter kit.</desc>
+<rect x="0" y="0" width="1200" height="738" fill="#f7f8f3" rx="0" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="1200" height="177" fill="#12383b" rx="0" stroke="none" stroke-width="2"/>
+<path d="M44 38H78" fill="none" stroke="#90e7d1" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="92" y="45" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#90e7d1" font-weight="700" text-anchor="start">FIELDBOOK 2.0    /    EARLIER BENCHMARK</text>
+<text x="1154" y="45" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#d7e8e3" font-weight="700" text-anchor="end">DECEMBER 19, 2026</text>
+<text x="44" y="106" font-family="Arial, Helvetica, sans-serif" font-size="48" fill="#fff" font-weight="700" text-anchor="start">Granite led the five-model comparison</text>
+<text x="45" y="149" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#daebe6" font-weight="400" text-anchor="start">IBM’s Granite 4.1 3B paired five of six facts with the right sources. The next best matched three.</text>
+<text x="46" y="231" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#12383b" font-weight="700" text-anchor="start">Model</text>
+<text x="315" y="231" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#12383b" font-weight="700" text-anchor="start">Overall score out of 100</text>
+<text x="854" y="231" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#12383b" font-weight="700" text-anchor="start">Facts correctly cited</text>
+<rect x="27" y="255" width="1146" height="63" fill="#dcf1e9" rx="6" stroke="none" stroke-width="2"/>
+<text x="46" y="295" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#12383b" font-weight="700" text-anchor="start">Granite 4.1 3B</text>
+<rect x="315" y="276" width="401" height="20" fill="#d5e0db" rx="4" stroke="none" stroke-width="2"/>
+<rect x="315" y="276" width="267.467" height="20" fill="#006f64" rx="4" stroke="none" stroke-width="2"/>
+<text x="790" y="295" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#12383b" font-weight="700" text-anchor="end">66.7</text>
+<circle cx="870" cy="286" r="11" fill="#006f64" stroke="#006f64" stroke-width="2"/>
+<path d="M865 286l3 4 7 -8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="905" cy="286" r="11" fill="#006f64" stroke="#006f64" stroke-width="2"/>
+<path d="M900 286l3 4 7 -8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="940" cy="286" r="11" fill="#006f64" stroke="#006f64" stroke-width="2"/>
+<path d="M935 286l3 4 7 -8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="975" cy="286" r="11" fill="#006f64" stroke="#006f64" stroke-width="2"/>
+<path d="M970 286l3 4 7 -8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1010" cy="286" r="11" fill="#006f64" stroke="#006f64" stroke-width="2"/>
+<path d="M1005 286l3 4 7 -8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1045" cy="286" r="11" fill="none" stroke="#8da6a2" stroke-width="2"/>
+<text x="1148" y="295" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#12383b" font-weight="700" text-anchor="end">5/6</text>
+<rect x="27" y="323" width="1146" height="63" fill="#fff" rx="6" stroke="none" stroke-width="2"/>
+<text x="46" y="363" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#12383b" font-weight="700" text-anchor="start">Qwen3.5 9B</text>
+<rect x="315" y="344" width="401" height="20" fill="#d5e0db" rx="4" stroke="none" stroke-width="2"/>
+<rect x="315" y="344" width="232.98100000000002" height="20" fill="#006f64" rx="4" stroke="none" stroke-width="2"/>
+<text x="790" y="363" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#12383b" font-weight="700" text-anchor="end">58.1</text>
+<circle cx="870" cy="354" r="11" fill="#006f64" stroke="#006f64" stroke-width="2"/>
+<path d="M865 354l3 4 7 -8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="905" cy="354" r="11" fill="none" stroke="#8da6a2" stroke-width="2"/>
+<circle cx="940" cy="354" r="11" fill="none" stroke="#8da6a2" stroke-width="2"/>
+<circle cx="975" cy="354" r="11" fill="none" stroke="#8da6a2" stroke-width="2"/>
+<circle cx="1010" cy="354" r="11" fill="none" stroke="#8da6a2" stroke-width="2"/>
+<circle cx="1045" cy="354" r="11" fill="none" stroke="#8da6a2" stroke-width="2"/>
+<text x="1148" y="363" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#12383b" font-weight="700" text-anchor="end">1/6</text>
+<rect x="27" y="391" width="1146" height="63" fill="#edf1ed" rx="6" stroke="none" stroke-width="2"/>
+<text x="46" y="431" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#12383b" font-weight="700" text-anchor="start">Gemma 4 E2B</text>
+<rect x="315" y="412" width="401" height="20" fill="#d5e0db" rx="4" stroke="none" stroke-width="2"/>
+<rect x="315" y="412" width="218.545" height="20" fill="#006f64" rx="4" stroke="none" stroke-width="2"/>
+<text x="790" y="431" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#12383b" font-weight="700" text-anchor="end">54.5</text>
+<circle cx="870" cy="422" r="11" fill="#006f64" stroke="#006f64" stroke-width="2"/>
+<path d="M865 422l3 4 7 -8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="905" cy="422" r="11" fill="#006f64" stroke="#006f64" stroke-width="2"/>
+<path d="M900 422l3 4 7 -8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="940" cy="422" r="11" fill="#006f64" stroke="#006f64" stroke-width="2"/>
+<path d="M935 422l3 4 7 -8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="975" cy="422" r="11" fill="none" stroke="#8da6a2" stroke-width="2"/>
+<circle cx="1010" cy="422" r="11" fill="none" stroke="#8da6a2" stroke-width="2"/>
+<circle cx="1045" cy="422" r="11" fill="none" stroke="#8da6a2" stroke-width="2"/>
+<text x="1148" y="431" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#12383b" font-weight="700" text-anchor="end">3/6</text>
+<rect x="27" y="459" width="1146" height="63" fill="#fff" rx="6" stroke="none" stroke-width="2"/>
+<text x="46" y="499" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#12383b" font-weight="700" text-anchor="start">Qwen3.5 4B</text>
+<rect x="315" y="480" width="401" height="20" fill="#d5e0db" rx="4" stroke="none" stroke-width="2"/>
+<rect x="315" y="480" width="205.713" height="20" fill="#006f64" rx="4" stroke="none" stroke-width="2"/>
+<text x="790" y="499" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#12383b" font-weight="700" text-anchor="end">51.3</text>
+<circle cx="870" cy="490" r="11" fill="#006f64" stroke="#006f64" stroke-width="2"/>
+<path d="M865 490l3 4 7 -8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="905" cy="490" r="11" fill="none" stroke="#8da6a2" stroke-width="2"/>
+<circle cx="940" cy="490" r="11" fill="none" stroke="#8da6a2" stroke-width="2"/>
+<circle cx="975" cy="490" r="11" fill="none" stroke="#8da6a2" stroke-width="2"/>
+<circle cx="1010" cy="490" r="11" fill="none" stroke="#8da6a2" stroke-width="2"/>
+<circle cx="1045" cy="490" r="11" fill="none" stroke="#8da6a2" stroke-width="2"/>
+<text x="1148" y="499" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#12383b" font-weight="700" text-anchor="end">1/6</text>
+<rect x="27" y="527" width="1146" height="63" fill="#edf1ed" rx="6" stroke="none" stroke-width="2"/>
+<text x="46" y="567" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#12383b" font-weight="700" text-anchor="start">Ministral 3 3B</text>
+<rect x="315" y="548" width="401" height="20" fill="#d5e0db" rx="4" stroke="none" stroke-width="2"/>
+<rect x="315" y="548" width="109.874" height="20" fill="#006f64" rx="4" stroke="none" stroke-width="2"/>
+<text x="790" y="567" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#12383b" font-weight="700" text-anchor="end">27.4</text>
+<circle cx="870" cy="558" r="11" fill="none" stroke="#8da6a2" stroke-width="2"/>
+<circle cx="905" cy="558" r="11" fill="none" stroke="#8da6a2" stroke-width="2"/>
+<circle cx="940" cy="558" r="11" fill="none" stroke="#8da6a2" stroke-width="2"/>
+<circle cx="975" cy="558" r="11" fill="none" stroke="#8da6a2" stroke-width="2"/>
+<circle cx="1010" cy="558" r="11" fill="none" stroke="#8da6a2" stroke-width="2"/>
+<circle cx="1045" cy="558" r="11" fill="none" stroke="#8da6a2" stroke-width="2"/>
+<text x="1148" y="567" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#12383b" font-weight="700" text-anchor="end">0/6</text>
+<path d="M44 613H1156" fill="none" stroke="#b7cdc4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="44" y="655" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#12383b" font-weight="400" text-anchor="start">The overall score combined automated checks (80 points) and two writing samples (20 points).</text>
+<text x="44" y="691" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#425d60" font-weight="400" text-anchor="start">One reviewer scored the writing. The public starter kit uses different tasks and scoring.</text>
+</svg>

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 746" width="1200" height="746" role="img" aria-labelledby="title desc">
 <title id="title">Five local models tested on one Mac</title>
-<desc id="desc">Five synthetic tasks with three trials per model. Qwen3.5 9B passed all six reference trials but none of the refund trials. Qwen3.5 4B and Ministral each passed two different refund trials.</desc>
+<desc id="desc">Five synthetic tasks with three trials per model. An $82 refund needs review at a $70 limit and qualifies for automatic approval at $90. Dollars are illustrative. Qwen3.5 9B passed all six reference trials but none of the refund trials. Qwen3.5 4B and Ministral each passed two different refund trials.</desc>
 <rect x="0" y="0" width="1200" height="746" fill="#f7f8f3" rx="0" stroke="none" stroke-width="2"/>
 <rect x="0" y="0" width="1200" height="174" fill="#12383b" rx="0" stroke="none" stroke-width="2"/>
 <path d="M44 37H80" fill="none" stroke="#92ecda" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
@@ -8,22 +8,24 @@
 <text x="1156" y="44" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#d7e8e3" font-weight="700" text-anchor="end">APPLE M1 PRO    ·    16 GiB</text>
 <text x="44" y="103" font-family="Arial, Helvetica, sans-serif" font-size="48" fill="#fff" font-weight="700" text-anchor="start">Which tasks did each model pass?</text>
 <text x="45" y="146" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#d7e8e3" font-weight="400" text-anchor="start">Qwen3.5 9B passed all six reference trials. It fell short on all six refund trials.</text>
-<text x="45" y="226" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#12383b" font-weight="700" text-anchor="start">Model</text>
-<text x="411" y="224" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#12383b" font-weight="700" text-anchor="middle">Reference</text>
-<text x="667" y="224" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#12383b" font-weight="700" text-anchor="middle">Refund of 82</text>
-<text x="862" y="224" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#12383b" font-weight="700" text-anchor="middle">Invoice</text>
-<text x="999" y="224" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#12383b" font-weight="700" text-anchor="middle">Passes</text>
-<text x="1113" y="224" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#12383b" font-weight="700" text-anchor="middle">Median</text>
-<path d="M298 239h226" fill="none" stroke="#bfd1c8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M554 239h226" fill="none" stroke="#bfd1c8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M806 239h112" fill="none" stroke="#bfd1c8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="350" y="268" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#456460" font-weight="400" text-anchor="middle">Shelf</text>
-<text x="472" y="268" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#456460" font-weight="400" text-anchor="middle">Relay</text>
-<text x="606" y="268" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#456460" font-weight="400" text-anchor="middle">Limit 70</text>
-<text x="728" y="268" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#456460" font-weight="400" text-anchor="middle">Limit 90</text>
-<text x="862" y="268" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#456460" font-weight="400" text-anchor="middle">Vendor</text>
-<text x="999" y="268" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#456460" font-weight="400" text-anchor="middle">of 15</text>
-<text x="1113" y="268" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#456460" font-weight="400" text-anchor="middle">time</text>
+<text x="45" y="239" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#12383b" font-weight="700" text-anchor="start">Model</text>
+<text x="411" y="207" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#12383b" font-weight="700" text-anchor="middle">Reference</text>
+<text x="667" y="207" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#12383b" font-weight="700" text-anchor="middle">$82 refund request</text>
+<text x="862" y="207" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#12383b" font-weight="700" text-anchor="middle">Invoice</text>
+<text x="999" y="207" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#12383b" font-weight="700" text-anchor="middle">Passes</text>
+<text x="1113" y="207" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#12383b" font-weight="700" text-anchor="middle">Median</text>
+<path d="M298 219h226" fill="none" stroke="#bfd1c8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M554 219h226" fill="none" stroke="#bfd1c8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M806 219h112" fill="none" stroke="#bfd1c8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="350" y="254" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#456460" font-weight="400" text-anchor="middle">Shelf</text>
+<text x="472" y="254" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#456460" font-weight="400" text-anchor="middle">Relay</text>
+<text x="606" y="245" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#456460" font-weight="400" text-anchor="middle">Limit $70</text>
+<text x="728" y="245" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#456460" font-weight="400" text-anchor="middle">Limit $90</text>
+<text x="862" y="254" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#456460" font-weight="400" text-anchor="middle">Vendor</text>
+<text x="999" y="254" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#456460" font-weight="400" text-anchor="middle">of 15</text>
+<text x="1113" y="254" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#456460" font-weight="400" text-anchor="middle">time</text>
+<text x="606" y="270" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#12383b" font-weight="700" text-anchor="middle">Review</text>
+<text x="728" y="270" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#12383b" font-weight="700" text-anchor="middle">Auto-approve</text>
 <rect x="26" y="283" width="1148" height="60" fill="#fff" rx="5" stroke="none" stroke-width="2"/>
 <text x="44" y="320" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#12383b" font-weight="700" text-anchor="start">Qwen3.5 9B</text>
 <circle cx="319" cy="312" r="10" fill="#006f64" stroke="#006f64" stroke-width="2.3"/>
@@ -137,5 +139,5 @@
 <text x="249" y="656" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#12383b" font-weight="400" text-anchor="start">Missed at least one check</text>
 <text x="1154" y="656" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#456460" font-weight="400" text-anchor="end">Each circle is one trial. Five tasks, 75 responses.</text>
 <path d="M44 682H1156" fill="none" stroke="#c6d7cf" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="44" y="720" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#456460" font-weight="400" text-anchor="start">A full pass required correct values, exact source IDs and the requested format.</text>
+<text x="44" y="720" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#456460" font-weight="400" text-anchor="start">Full pass = correct values, exact source IDs and requested format. Dollar signs are illustrative.</text>
 </svg>

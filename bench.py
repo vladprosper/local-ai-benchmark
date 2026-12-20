@@ -1,4 +1,11 @@
 """Run a loopback-only comparison or rescore a recorded run. Python 3.10+."""
+import sys
+
+if sys.version_info < (3, 10):
+    sys.exit("Local AI Benchmark requires Python 3.10 or newer. "
+             f"Found Python {sys.version.split()[0]}. Check python3 --version "
+             "and run this command with a supported interpreter, such as python3.12.")
+
 import argparse
 import hashlib
 import http.client
@@ -9,7 +16,6 @@ from pathlib import Path
 import platform
 import re
 import subprocess
-import sys
 import time
 from datetime import datetime, timezone
 
@@ -41,6 +47,22 @@ def fingerprint(path):
 
 def receipt(folder):
     return {name: fingerprint(folder / name) for name in ("manifest.json", "responses.jsonl")}
+
+
+def source_info():
+    """Fingerprint files actually used, even in a ZIP or a modified checkout."""
+    files = ("bench.py", "scoring.py", "report.py", "report.css")
+    info = {"sha256": {name: fingerprint(ROOT / name) for name in files}, "commit": None}
+    if (ROOT / ".git").exists():
+        try:
+            commit = subprocess.check_output(
+                ["git", "rev-parse", "--verify", "HEAD"], cwd=ROOT, text=True,
+                stderr=subprocess.DEVNULL, timeout=5).strip()
+            if re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", commit):
+                info["commit"] = commit
+        except (OSError, subprocess.SubprocessError):
+            pass  # Git is optional. The file hashes are the authoritative snapshot.
+    return info
 
 
 def hardware():
@@ -92,6 +114,9 @@ class Local:
                 if part.get("done"):
                     return "".join(output), part.get("done_reason", "unknown")
             raise ValueError("Incomplete Ollama stream")
+        except ConnectionRefusedError as exc:
+            raise ValueError(f"No Ollama server answered on 127.0.0.1:{self.port}. "
+                             "Start your local server or check --port.") from exc
         finally:
             conn.close()
 
@@ -191,41 +216,81 @@ def demo():
         raise ValueError("Recorded example requires the original suite and model pins")
     meta = dict(**load(PINS), suite=load(SUITE), hardware=data["hardware"],
                 mode="Recorded example · Fieldbook 4.3 subset", options=OPTIONS,
-                repeats=3, arms={"base": ""}, date="2026-12-19")
+                repeats=3, arms={"base": ""}, date="2026-12-19", recorded_example=True)
     rows = [dict(zip(data["columns"], row, strict=True), reason="stop", arm="base")
             for row in data["rows"]]
     return meta, replay(meta, rows)
+
+
+def compare_demo(meta, rows):
+    """Compare a complete standard run with the published example using today's scorer."""
+    reference, baseline = demo()
+    for field in ("runtime", "models", "suite", "options", "arms", "repeats"):
+        if meta[field] != reference[field]:
+            raise ValueError(f"Cannot compare with demo: {field} differs. Replay without --compare-demo.")
+    def key(row):
+        return row["model"], row["case"], row["repeat"], row["arm"]
+
+    checks = ("values", "sources", "format", "accepted")
+    measured = {key(r): r for r in rows}
+    counts = {"trials": len(baseline), "exact_answers": 0, "matching_full_pass_decisions": 0,
+              "matching_grades": 0, "total_grades": len(checks) * len(baseline)}
+    differences = []
+    for old in baseline:
+        new = measured[key(old)]
+        exact = new["answer"] == old["answer"]
+        changed = [k for k in checks if old[k] != new[k]]
+        counts["exact_answers"] += exact
+        counts["matching_full_pass_decisions"] += "accepted" not in changed
+        counts["matching_grades"] += len(checks) - len(changed)
+        if not exact or changed:
+            differences.append(dict(model=old["model"], case=old["case"], repeat=old["repeat"],
+                                    exact_answer=exact, changed_checks=changed))
+    return dict(**counts, differences=differences)
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(required=True, dest="command")
     example = sub.add_parser("demo", help="score 75 saved answers offline")
-    example.add_argument("--out", type=Path)
+    output_help = "new output directory (default: a unique folder under runs/)"
+    example.add_argument("--out", type=Path, help=output_help)
     rescore = sub.add_parser("replay", help="check and rescore a completed run offline")
-    rescore.add_argument("folder", type=Path)
-    rescore.add_argument("--out", type=Path)
+    rescore.add_argument("folder", type=Path, help="completed live run with complete.json")
+    rescore.add_argument("--out", type=Path, help=output_help)
+    rescore.add_argument("--compare-demo", action="store_true",
+                         help="compare a standard five-model run with all 75 published replies")
     for cmd in ("check", "run"):
         p = sub.add_parser(cmd, help="check local pins" if cmd == "check" else "measure local models")
-        p.add_argument("--port", type=int, default=11434)
+        p.add_argument("--port", type=int, default=11434, help="Ollama loopback port (default: 11434)")
         p.add_argument("--models", nargs="+", help="exact installed tag(s), default all five")
         p.add_argument("--explore", action="store_true", help="allow other local builds or runtime")
-        p.add_argument("--suite", type=Path, default=SUITE)
+        p.add_argument("--suite", type=Path, default=SUITE, help="task file (default: suite.json)")
         if cmd == "run":
-            p.add_argument("--out", type=Path)
-            p.add_argument("--repeats", type=int, choices=range(1, 11), default=3)
+            p.add_argument("--out", type=Path, help=output_help)
+            p.add_argument("--repeats", type=int, choices=range(1, 11), default=3,
+                           help="trials per task and condition (default: 3)")
             p.add_argument("--probe", action="store_true", help="compare two example strings with baseline")
             p.add_argument("--device", help="optional accelerator or hardware note")
     args = parser.parse_args(argv)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+    comparison = None
     if args.command == "demo":
         meta, rows = demo()
     elif args.command == "replay":
+        if not (args.folder / "manifest.json").exists():
+            raise ValueError("Replay needs a live run folder. To rescore the bundled answers, use demo.")
         if not (args.folder / "complete.json").exists() or load(args.folder / "complete.json") != receipt(args.folder):
             raise ValueError("Incomplete or altered run. Check the manifest and response log.")
         meta = load(args.folder / "manifest.json")
+        original = meta.get("source", {}).get("sha256")
+        if original and original != source_info()["sha256"]:
+            print("Runner files differ from the capture. Replay uses the current scorer and report.",
+                  file=sys.stderr)
         records = (args.folder / "responses.jsonl").read_text(encoding="utf-8").splitlines()
         rows = replay(meta, map(json.loads, records))
+        if args.compare_demo:
+            comparison = compare_demo(meta, rows)
     else:
         suite, pins = load(args.suite), load(PINS)
         validate(suite)
@@ -238,11 +303,15 @@ def main(argv=None):
             print(json.dumps(inventory, indent=2))
             return
         meta = dict(**inventory, suite=suite, hardware=hardware(), date=stamp,
+                    source=source_info(), port=args.port,
                     device=args.device, repeats=args.repeats, options=OPTIONS,
                     arms=EXAMPLES if args.probe else {"base": ""},
                     mode="Local exploration" if args.explore else "Local run · pinned builds")
     folder = args.out or Path("runs") / (args.command + "-" + stamp)
-    folder.mkdir(mode=0o700, parents=True, exist_ok=False)
+    try:
+        folder.mkdir(mode=0o700, parents=True, exist_ok=False)
+    except FileExistsError as exc:
+        raise ValueError(f"{folder} already exists. Choose a new --out folder or omit --out.") from exc
     if args.command == "run":
         save(folder / "manifest.json", meta)
         capture(api, meta, folder)
@@ -253,6 +322,11 @@ def main(argv=None):
         save(folder / "complete.json", receipt(folder))
     save(folder / "scores.json", rows)
     report(meta, rows, folder)
+    if comparison:
+        save(folder / "comparison.json", comparison)
+        print(f'Exact answers: {comparison["exact_answers"]}/{comparison["trials"]} · '
+              f'Matching grades: {comparison["matching_grades"]}/{comparison["total_grades"]} · '
+              f'Matching full-pass decisions: {comparison["matching_full_pass_decisions"]}/{comparison["trials"]}')
     print("Report:", (folder / "index.html").resolve())
 
 
