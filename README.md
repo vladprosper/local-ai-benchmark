@@ -1,18 +1,26 @@
 # Local AI Benchmark
 
-**I tested five local AI models on the same Mac.** My software accepted 11 of 75 replies. Another 12 had the right values and source IDs but missed the required format. Would you accept them?
+**Which local model should you trust with this job?** Compare five models on the work you care about. Check the values and citations, set a response deadline and see which replies meet your format requirements.
 
-**[Open the interactive dashboard →](https://vladprosper.github.io/local-ai-benchmark/)** · No install or model download required
+I tested five local AI models on the same Mac. **IBM Granite 4.1 3B found the right bin, shelf, key number and source in under 0.4 seconds on all three attempts.** My format check rejected all three replies because Granite used commas where it expected vertical bars. A person looking for the rope could have used the answer immediately.
+
+[**Try the five-model dashboard →**](https://vladprosper.github.io/local-ai-benchmark/) · [See results by job](examples/RESULTS.md) · [Download the kit](https://github.com/vladprosper/local-ai-benchmark/archive/refs/heads/main.zip)
 
 [![Compare the five models. With the same recorded answers, accepting other formats increases the pass count from 11 to 23. Open the interactive dashboard.](examples/dashboard.svg)](https://vladprosper.github.io/local-ai-benchmark/)
 
-Select **Review changes** and filter by **Granite 4.1 3B**. You’ll see three replies a person could use to find a rope. Turn **Strict format** on and see why the software rejected them. Or select **Refunds** under workload weights to see which model leads on that job alone.
+## Try a decision in one minute
 
-The dashboard starts with exact source IDs required and strict formatting off. **Use original rules** restores the original checks. You can change weights, set a response deadline and decide the minimum score. [How scoring works](METHOD.md#interactive-dashboard)
+1. **Choose the reader.** The dashboard starts with exact source IDs required and flexible formatting. It accepts 23 of 75 saved replies. Select **Review changes** and filter by **Granite 4.1 3B** to see the shelf lookup.
+2. **Require machine-readable output.** Choose **Use original rules**. With strict formatting, only 11 replies pass. You changed the acceptance criteria while keeping the answers fixed.
+3. **Change the job.** Select **Refunds** under workload weights. On a phone, expand **Time, minimum score & weights** first. Under the original checks, Qwen3.5 9B passed all six reference trials and none of the refund trials. See [which models handled each refund](examples/RESULTS.md#which-job-do-you-need-done).
+
+No installation or live inference is needed for the dashboard. To try your own work, [write a synthetic task and its answer key](METHOD.md#your-own-questions), then [run an installed model](#try-one-installed-model). [How scoring works](METHOD.md#interactive-dashboard)
+
+**Already comparing a replacement?** [AI Upgrade Lab](https://github.com/vladprosper/ai-upgrade-lab) shows which individual decisions change when two models tie and whether a checklist helps. It uses a separate set of 12 refund cases.
 
 ## How fast were the five models?
 
-The chart covers 75 responses to five synthetic tasks from Fieldbook 4.3. Each model tried each task three times.
+The Fieldbook 4.3 sample covers two reference lookups, two refund decisions and one invoice. Each model tried each task three times on an Apple M1 Pro with 16 GB of memory. Compare speed alongside the pass counts for your workload.
 
 ![Gemma 4 E2B had the shortest median response time at 0.35 seconds. Qwen3.5 9B took 1.12 seconds and had the most full passes, seven of fifteen.](examples/model-plot.svg)
 
@@ -22,7 +30,7 @@ The chart covers 75 responses to five synthetic tasks from Fieldbook 4.3. Each m
 
 **Checking sources.** In my [earlier Fieldbook 2.0 test](examples/RESULTS.md#what-happened-when-i-changed-the-benchmark), **Granite paired 5 of 6 facts with the right citations**. Gemma came closest with 3. On the two writing tasks in that same test, Gemma and Qwen3.5 9B each scored 12/20 to Granite’s 10/20.
 
-**Looking up a shelf location.** In the [4.3 sample above](examples/RESULTS.md#what-granite-got-right), Granite got the bin, shelf, key number and source right three times, each in under 0.4 seconds. A person could use its answer immediately. The software expected vertical bars and got commas. Qwen3.5 9B met every requirement on all three attempts.
+**Feeding a software workflow.** On the [4.3 shelf lookup](examples/RESULTS.md#what-granite-got-right), Qwen3.5 9B met every requirement on all three attempts. Granite got the contents right each time but missed the format. The two benchmark suites used different tasks and scoring, so compare models within each suite.
 
 Before you compare models, decide who will use the answer and which errors would make it unusable. The demo lets you inspect each reply and decide whether my checks fit your work.
 
@@ -30,7 +38,8 @@ Before you compare models, decide who will use the answer and which errors would
 
 | Goal | Command | What you need |
 | --- | --- | --- |
-| Inspect the published answers | `python3 bench.py demo` | Python 3.10+ |
+| Inspect the published answers in a browser | [Open the dashboard](https://vladprosper.github.io/local-ai-benchmark/) | No setup |
+| Rescore the published answers offline | `python3 bench.py demo` | Python 3.10+ |
 | Check installed builds | `python3 bench.py check` | Python and an idle local Ollama server with the [five pinned models](models.json) |
 | Generate new answers | `python3 bench.py run` | Same setup as `check` |
 | Rescore a completed run | `python3 bench.py replay runs/first` | Python and a completed live run at that path |
