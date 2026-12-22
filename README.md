@@ -16,6 +16,8 @@ I tested five local AI models on the same Mac. **IBM Granite 4.1 3B found the ri
 
 No installation or live inference is needed for the dashboard. To try your own work, [write a synthetic task and its answer key](METHOD.md#your-own-questions), then [run an installed model](#try-one-installed-model). [How scoring works](METHOD.md#interactive-dashboard)
 
+**What qualified a model for a job?** In my Zenodo working paper, [*When the Highest-Scoring AI Fails the Acceptance Test*](https://doi.org/10.5281/zenodo.25528088), I scored 360 replies to 24 tasks for six roles. Qwen3.5 9B led every ranking and failed a mandatory check for every role. This kit replays 75 replies to five of those tasks under its own pass criteria. It cannot reproduce the six rankings.
+
 **Already comparing a replacement?** [AI Upgrade Lab](https://github.com/vladprosper/ai-upgrade-lab) shows which individual decisions change when two models tie and whether a checklist helps. It uses a separate set of 12 refund cases.
 
 ## How fast were the five models?
