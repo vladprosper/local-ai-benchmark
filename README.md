@@ -8,6 +8,18 @@ I tested five local AI models on the same Mac. **IBM Granite 4.1 3B found the ri
 
 [![Compare the five models. With the same recorded answers, accepting other formats increases the pass count from 11 to 23. Open the interactive dashboard.](examples/dashboard.svg)](https://vladprosper.github.io/local-ai-benchmark/)
 
+## Use the method in your AI agent
+
+The free [Business AI Acceptance Benchmark skill](skills/business-ai-acceptance-benchmark/SKILL.md) helps you define role-specific acceptance criteria, build synthetic cases and audit model responses using the same evaluation principles. It is a guided workflow, not the deterministic runner below, and does not make model calls by default.
+
+With the open-source Skills CLI:
+
+```sh
+npx skills add vladprosper/local-ai-benchmark --skill business-ai-acceptance-benchmark
+````
+
+The skill and the existing reproducible benchmark remain MIT-licensed. The skill's instructions are separate from the recorded experiment and its Zenodo archive.
+
 ## Try a decision in one minute
 
 1. **Choose the reader.** The dashboard starts with exact source IDs required and flexible formatting. It accepts 23 of 75 saved replies. Select **Review changes** and filter by **Granite 4.1 3B** to see the shelf lookup.
