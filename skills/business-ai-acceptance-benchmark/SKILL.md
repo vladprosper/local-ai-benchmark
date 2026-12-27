@@ -9,6 +9,12 @@ Use this skill when selecting a model for a particular job. For instance, a busi
 
 Start with the business task, a policy or source records, and the people or software that will use the answer. If model replies are not available yet, design the test and return the cases and separate answer key. If replies are available, evaluate them and identify which models meet the agreed requirements. No model runtime is required for either task. The skill prepares and reviews tests; it does not authorize production use.
 
+## Try it with one prompt
+
+> Design an acceptance test for an AI that reviews expense claims. It can recommend reimbursement but cannot initiate payment. Include conflicting documents and a missing receipt. Do not run a model; give me a case set, answer key and mandatory checks.
+
+Expected output: A role description, synthetic cases, separate expected answers and a table for reviewing results. If the policy is missing, the criteria remain provisional. No model calls are needed for this example.
+
 ## 1. Define the decision
 
 Identify the job, who consumes the answer (person or software), what the AI may recommend versus authorize, and the consequence of an incorrect answer. Record the model candidates and conditions the user actually wants to compare. If necessary, ask only for the missing business rule or constraint that determines whether a response passes.
