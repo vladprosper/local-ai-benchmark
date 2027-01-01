@@ -24,7 +24,7 @@ No installation or live inference is needed for the dashboard. To try your own w
 
 **[Download the editable worksheet (Word)](https://raw.githubusercontent.com/vladprosper/local-ai-benchmark/main/worksheets/ai-acceptance-test.docx)** to set your acceptance criteria before comparing models. The one-page worksheet includes a worked invoice example, space for your own test and a log for each reply, including the time it takes a person to verify it.
 
-**What qualified a model for a job?** In my Zenodo working paper, [*When the Highest-Scoring AI Fails the Acceptance Test*](https://doi.org/10.5281/zenodo.25528088), I scored 360 replies to 24 tasks for six roles. Qwen3.5 9B led every ranking and failed a mandatory check for every role. This kit replays 75 replies to five of those tasks under its own pass criteria. It cannot reproduce the six rankings.
+**What qualified a model for a job?** In my Zenodo working paper, [*When the Highest-Scoring AI Fails the Acceptance Test*, v1.1](https://doi.org/10.5281/zenodo.25863272) ([original v1.0](https://doi.org/10.5281/zenodo.25528088)), I scored 360 replies to 24 tasks for six roles. Qwen3.5 9B led every ranking and failed a mandatory check for every role. This kit replays 75 replies to five of those tasks under its own pass criteria. It cannot reproduce the six rankings.
 
 **Already comparing a replacement?** [AI Upgrade Lab](https://github.com/vladprosper/ai-upgrade-lab) shows which individual decisions change when two models tie and whether a checklist helps. It uses a separate set of 12 refund cases.
 
