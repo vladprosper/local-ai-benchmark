@@ -1,24 +1,18 @@
 # Local AI Benchmark
 
-**Which local model should you trust with this job?** Compare five models on the work you care about. Check the values and citations, set a response deadline and see which replies meet your format requirements.
+**Would you trust the same AI model to answer an employee's question and feed a business system?**
 
-I tested five local AI models on the same Mac. **IBM Granite 4.1 3B found the right bin, shelf, key number and source in under 0.4 seconds on all three attempts.** My format check rejected all three replies because Granite used commas where it expected vertical bars. A person looking for the rope could have used the answer immediately.
+A person can often work around an awkwardly formatted answer. Software expecting specific fields may reject the very same reply. A correct invoice total supported by the wrong source is another problem altogether. The useful test is whether the reply meets the requirements of the job.
 
-[**Try the five-model dashboard →**](https://vladprosper.github.io/local-ai-benchmark/) · [See results by job](examples/RESULTS.md) · [Download the kit](https://github.com/vladprosper/local-ai-benchmark/archive/refs/heads/main.zip)
+I tested five local models on five fictional tasks covering invoice reconciliation, refund decisions and reference lookups, three times each on an Apple M1 Pro with 16 GB of memory. Under the original requirements for values, exact source IDs and output format, just **11 of 75 replies passed**. Allowing other formats that the parser could still read increased that number to 23, with the answers unchanged.
+
+One of the questions asked for the bin, shelf and key needed to find a rope. IBM Granite 4.1 3B gave the correct location and source in under 0.4 seconds on all three attempts. It used commas rather than the requested vertical bars, so every reply failed the original format check. A person could have found the rope immediately. Software requiring the original format would have rejected the reply.
+
+[**Try the five-model dashboard (no setup) →**](https://vladprosper.github.io/local-ai-benchmark/) · [Replay offline](#try-it-offline) · [See results by job](examples/RESULTS.md) · [Download the kit](https://github.com/vladprosper/local-ai-benchmark/archive/refs/heads/main.zip)
 
 [![Compare the five models. With the same recorded answers, accepting other formats increases the pass count from 11 to 23. Open the interactive dashboard.](examples/dashboard.svg)](https://vladprosper.github.io/local-ai-benchmark/)
 
-## Use the method in your AI agent
-
-The free [Business AI Acceptance Benchmark skill](skills/business-ai-acceptance-benchmark/SKILL.md) helps you define role-specific acceptance criteria, build synthetic cases and audit model responses using the same evaluation principles. It is a guided workflow, not the deterministic runner below, and does not make model calls by default.
-
-With the open-source Skills CLI:
-
-```sh
-npx skills add vladprosper/local-ai-benchmark --skill business-ai-acceptance-benchmark
-````
-
-The skill and the existing reproducible benchmark remain MIT-licensed. The skill's instructions are separate from the recorded experiment and its Zenodo archive.
+The dashboard and offline kit use the 75 saved replies; neither needs an AI model running. The five fictional tasks make the differences easy to inspect, but are not sufficient to qualify any model for production work. The kit also lets you replace those tasks with your own synthetic acceptance tests and generate fresh replies from installed models.
 
 ## Try a decision in one minute
 
@@ -34,6 +28,18 @@ No installation or live inference is needed for the dashboard. To try your own w
 
 **Already comparing a replacement?** [AI Upgrade Lab](https://github.com/vladprosper/ai-upgrade-lab) shows which individual decisions change when two models tie and whether a checklist helps. It uses a separate set of 12 refund cases.
 
+## Use the method in your AI agent
+
+The free [Business AI Acceptance Benchmark skill](skills/business-ai-acceptance-benchmark/SKILL.md) helps you define role-specific acceptance criteria, build synthetic cases and audit model responses using the same evaluation principles. It is a guided workflow, not the deterministic runner below, and does not make model calls by default.
+
+With the open-source Skills CLI:
+
+```sh
+npx skills add vladprosper/local-ai-benchmark --skill business-ai-acceptance-benchmark
+````
+
+The skill and the existing reproducible benchmark remain MIT-licensed. The skill's instructions are separate from the recorded experiment and its Zenodo archive.
+
 ## How fast were the five models?
 
 The Fieldbook 4.3 sample covers two reference lookups, two refund decisions and one invoice. Each model tried each task three times on an Apple M1 Pro with 16 GB of memory. Compare speed alongside the pass counts for your workload.
@@ -48,7 +54,7 @@ The Fieldbook 4.3 sample covers two reference lookups, two refund decisions and 
 
 **Feeding a software workflow.** On the [4.3 shelf lookup](examples/RESULTS.md#what-granite-got-right), Qwen3.5 9B met every requirement on all three attempts. Granite got the contents right each time but missed the format. The two benchmark suites used different tasks and scoring, so compare models within each suite.
 
-Before you compare models, decide who will use the answer and which errors would make it unusable. The demo lets you inspect each reply and decide whether my checks fit your work.
+The acceptance criteria depend on who uses the answer and which errors would make it unusable. The demo shows each reply and the checks it failed, so you can judge whether those checks fit your work.
 
 ## Start here
 
